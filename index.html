@@ -54,6 +54,12 @@
     <div class="section-heading"><div><span class="section-kicker">YOUR INSIGHTS</span><h2>মাসিক প্রতিবেদন</h2><p>নির্বাচিত মাসের আয়-ব্যয়ের সারাংশ।</p></div><span class="heading-icon">▥</span></div>
     <div class="report-controls"><label>মাস বেছে নাও<input id="reportMonth" type="month"></label><button id="printReportBtn" type="button" class="outline-btn">প্রতিবেদন PDF / প্রিন্ট</button></div>
     <div id="monthlyReport" class="report-grid"></div>
+    <div class="analytics-overview">
+      <div class="analytics-title"><div><span class="section-kicker">YEARLY OVERVIEW</span><h3>বার্ষিক আয়-ব্যয়ের চিত্র</h3><p id="yearlyCaption">নির্বাচিত বছরের ১২ মাসের তুলনা</p></div><span class="analytics-mark">↗</span></div>
+      <div class="chart-legend"><span><i class="legend-income"></i> আয়</span><span><i class="legend-expense"></i> ব্যয়</span></div>
+      <div id="yearlyChart" class="yearly-chart" role="img" aria-label="মাসভিত্তিক আয় ও ব্যয়ের তুলনামূলক বার চার্ট"></div>
+      <div id="yearlyInsights" class="yearly-insights"></div>
+    </div>
   </section>
 
   <section id="savings" class="panel" data-page="savings">
