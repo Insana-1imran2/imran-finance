@@ -226,7 +226,7 @@ const financeOSObserver=setInterval(()=>{if($('advancedMetrics')){clearInterval(
   if(navigator.vibrate)navigator.vibrate(9);
   tinySound();
  }
- document.querySelectorAll('[data-go]').forEach(button=>button.addEventListener('click',()=>{const target=button.getAttribute('data-go');if(target)location.hash=target;tapFeedback()}));
+ document.querySelectorAll('[data-go]').forEach(button=>button.addEventListener('click',()=>{const target=button.getAttribute('data-go');if(target)location.hash=target}));
  document.addEventListener('click',event=>{
   if(event.target.closest('button,.quick-nav a,.file-label'))tapFeedback();
  });
@@ -241,6 +241,8 @@ const financeOSObserver=setInterval(()=>{if($('advancedMetrics')){clearInterval(
  if(mark)mark.addEventListener('click',()=>{secretTaps++;clearTimeout(secretTimer);secretTimer=setTimeout(()=>secretTaps=0,1800);if(secretTaps>=7){secretTaps=0;const msg=byId('showcaseMessage');if(msg)msg.textContent='✦ নির্মাতার গোপন বার্তা: বড় কিছু তৈরি হয় ছোট ছোট চেষ্টা দিয়ে। — Imran';}});
  updateLiveClock();setInterval(updateLiveClock,1000);
  renderMoneyFlow();
+ const txBody=byId('transactionRows');
+ if(txBody&&window.MutationObserver)new MutationObserver(()=>renderMoneyFlow()).observe(txBody,{childList:true,subtree:true,characterData:true});
  if(typeof renderFinanceOS==='function')renderFinanceOS();
  window.addEventListener('focus',()=>{updateLiveClock();renderMoneyFlow()});
 })();
