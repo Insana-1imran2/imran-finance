@@ -7,7 +7,7 @@
   <meta name="description" content="ইমরানের ব্যক্তিগত আয়, ব্যয়, ধার-পাওনা ও সঞ্চয়ের হিসাব">
   <title>ইমরানের হিসাব ২০২৭</title>
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="stylesheet" href="style.css?v=smooth-glass-20271230">
+  <link rel="stylesheet" href="style.css?v=separate-pages-20271230">
 </head>
 <body>
 <main class="shell">
@@ -23,7 +23,7 @@
     <a href="#dashboard">ওভারভিউ</a><a href="#add-entry">নতুন হিসাব</a><a href="#loans">ধার-পাওনা</a><a href="#reports">রিপোর্ট</a><a href="#savings">সঞ্চয়</a>
   </nav>
 
-  <section id="dashboard" class="dashboard">
+  <section id="dashboard" class="dashboard" data-page="dashboard">
     <div class="welcome-row"><div><p class="eyebrow dark">তোমার আর্থিক চিত্র</p><h2>আজকের হিসাব</h2></div><span class="year-chip">২০২৭</span></div>
     <article class="balance-card">
       <div class="balance-top"><span>বর্তমান জমা</span><span class="balance-icon" aria-hidden="true">৳</span></div>
@@ -38,7 +38,7 @@
     <p class="offline-note" id="offlineNote">তথ্য এই ডিভাইসের ব্রাউজারে সংরক্ষিত হবে। ইন্টারনেট ছাড়াও হিসাব করা যাবে।</p>
   </section>
 
-  <section id="add-entry" class="panel">
+  <section id="add-entry" class="panel" data-page="add-entry">
     <div class="section-heading"><div><span class="section-kicker">QUICK ENTRY</span><h2>নতুন হিসাব যোগ করো</h2><p>আয় বা ব্যয়ের তথ্য লিখে সংরক্ষণ করো।</p></div><span class="heading-icon">＋</span></div>
     <form id="transactionForm" class="transaction-form">
       <label>হিসাবের ধরন<select id="type"><option value="income">আয়</option><option value="expense">ব্যয়</option></select></label>
@@ -50,13 +50,13 @@
     <p id="transactionMessage" class="message" aria-live="polite"></p>
   </section>
 
-  <section id="reports" class="panel">
+  <section id="reports" class="panel" data-page="reports">
     <div class="section-heading"><div><span class="section-kicker">YOUR INSIGHTS</span><h2>মাসিক প্রতিবেদন</h2><p>নির্বাচিত মাসের আয়-ব্যয়ের সারাংশ।</p></div><span class="heading-icon">▥</span></div>
     <div class="report-controls"><label>মাস বেছে নাও<input id="reportMonth" type="month"></label><button id="printReportBtn" type="button" class="outline-btn">প্রতিবেদন PDF / প্রিন্ট</button></div>
     <div id="monthlyReport" class="report-grid"></div>
   </section>
 
-  <section id="savings" class="panel">
+  <section id="savings" class="panel" data-page="savings">
     <div class="section-heading"><div><span class="section-kicker">SAVING GOALS</span><h2>সঞ্চয়ের লক্ষ্য</h2><p>লক্ষ্য ঠিক করো, অগ্রগতি দেখো।</p></div><span class="heading-icon">◎</span></div>
     <form id="goalForm" class="transaction-form">
       <label>লক্ষ্যের নাম<input id="goalName" maxlength="70" required placeholder="যেমন: বই কেনা"></label>
@@ -67,12 +67,12 @@
     <div id="goalsList" class="goals-list"></div><p id="goalEmpty" class="muted">এখনো কোনো সঞ্চয়ের লক্ষ্য যোগ করা হয়নি।</p>
   </section>
 
-  <section class="panel">
+  <section class="panel" data-page="dashboard">
     <div class="section-heading"><div><span class="section-kicker">REMINDERS</span><h2>ফেরতের তারিখের স্মরণিকা</h2><p>ফেরতের তারিখসহ বাকি হিসাবগুলো।</p></div><span class="heading-icon">◷</span></div>
     <div id="reminderList" class="reminder-list"></div><p id="reminderEmpty" class="muted">এখন কোনো ফেরতের তারিখ দেওয়া নেই।</p>
   </section>
 
-  <section id="loans" class="panel">
+  <section id="loans" class="panel" data-page="loans">
     <div class="section-heading"><div><span class="section-kicker">LENDING & BORROWING</span><h2>ধার ও পাওনা হিসাব</h2><p>কে কত টাকা দেবে বা পাবে, সহজে রাখো।</p></div><span class="heading-icon">⇄</span></div>
     <div class="debt-summary"><article><span>আমি ধার দিয়েছি · বাকি</span><strong id="lentDue">৳০.০০</strong></article><article><span>আমি ধার নিয়েছি · বাকি</span><strong id="borrowedDue">৳০.০০</strong></article></div>
     <form id="loanForm" class="transaction-form">
@@ -99,13 +99,13 @@
     <p id="loanEmpty" class="muted">এখনো কোনো ধার বা পাওনার হিসাব নেই।</p>
   </section>
 
-  <section class="panel">
+  <section class="panel" data-page="dashboard">
     <div class="section-heading"><div><span class="section-kicker">TRANSACTION HISTORY</span><h2>আগের হিসাবগুলো</h2><p>তোমার সংরক্ষিত সব লেনদেন।</p></div><span id="recordCount" class="count-chip">০টি হিসাব</span></div>
     <div class="table-wrap"><table><thead><tr><th>তারিখ</th><th>বিস্তারিত</th><th>ধরন</th><th>টাকা</th><th>মুছুন</th></tr></thead><tbody id="transactionRows"></tbody></table></div>
     <p id="emptyState" class="muted">এখনো কোনো হিসাব যোগ করা হয়নি।</p>
   </section>
 
-  <section class="panel backup-panel">
+  <section class="panel backup-panel" data-page="dashboard">
     <div class="section-heading"><div><span class="section-kicker">DATA & SECURITY</span><h2>তথ্য ব্যাকআপ ও পুনরুদ্ধার</h2><p>ফোন বদলালেও হিসাব ফিরিয়ে আনার ব্যবস্থা।</p></div><span class="heading-icon">⇧</span></div>
     <p class="muted">ব্যাকআপ ফাইলে আয়-ব্যয়, ধার-পাওনা ও সঞ্চয়ের লক্ষ্য থাকবে। ব্রাউজারের তথ্য মুছে যাওয়ার আগে ব্যাকআপ রাখো।</p>
     <div class="backup-actions"><button id="backupBtn" type="button">ব্যাকআপ ডাউনলোড</button><label class="file-label">ব্যাকআপ থেকে ফিরিয়ে আনো<input id="restoreFile" type="file" accept="application/json,.json"></label></div>
