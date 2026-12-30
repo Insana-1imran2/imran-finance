@@ -339,3 +339,57 @@ button:active,.quick-nav a:active,.file-label:active{
 .brand-mark{animation:brand-arrive .85s .12s cubic-bezier(.2,.8,.2,1) both}
 @keyframes brand-arrive{0%{opacity:0;transform:scale(.65) rotate(-22deg)}70%{opacity:1;transform:scale(1.08) rotate(5deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
 @media(prefers-reduced-motion:reduce){.topbar,.quick-nav,.dashboard .balance-card,.dashboard .summary-grid,.showcase-panel,.brand-mark{animation:none!important}}
+
+
+/* FIX: Mobile navigation must stay at the bottom, not float under the header */
+@media(max-width:700px){
+  .shell{padding-bottom:calc(112px + env(safe-area-inset-bottom))!important}
+  .quick-nav{
+    position:fixed!important;
+    top:auto!important;
+    bottom:calc(12px + env(safe-area-inset-bottom))!important;
+    left:50%!important;
+    right:auto!important;
+    transform:translateX(-50%)!important;
+    z-index:999!important;
+    display:flex!important;
+    flex-wrap:nowrap!important;
+    justify-content:flex-start!important;
+    align-items:center!important;
+    gap:7px!important;
+    width:calc(100% - 24px)!important;
+    max-width:520px!important;
+    margin:0!important;
+    padding:8px!important;
+    overflow-x:auto!important;
+    overflow-y:hidden!important;
+    overscroll-behavior-x:contain;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:none!important;
+    border:1px solid rgba(255,255,255,.96)!important;
+    border-radius:20px!important;
+    background:rgba(248,252,250,.94)!important;
+    box-shadow:0 12px 34px rgba(12,42,49,.22),inset 0 1px 0 #fff!important;
+    backdrop-filter:blur(28px) saturate(190%)!important;
+    -webkit-backdrop-filter:blur(28px) saturate(190%)!important;
+  }
+  .quick-nav::-webkit-scrollbar{display:none!important}
+  .quick-nav a{
+    display:flex!important;
+    flex:0 0 auto!important;
+    align-items:center!important;
+    justify-content:center!important;
+    min-width:72px!important;
+    min-height:48px!important;
+    padding:9px 12px!important;
+    border-radius:14px!important;
+    white-space:nowrap!important;
+    word-break:keep-all!important;
+    line-height:1.2!important;
+    font-size:12px!important;
+  }
+  .quick-nav a.active{transform:none!important}
+}
+@media(min-width:701px){
+  .quick-nav{position:relative!important;top:auto!important;bottom:auto!important;left:auto!important;transform:none!important;width:max-content!important;max-width:100%!important;margin:14px auto 20px!important;overflow-x:auto!important}
+}
