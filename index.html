@@ -1,47 +1,46 @@
 <!doctype html>
-<html lang="en">
+<html lang="bn">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#101827">
-  <title>Imran Finance 2027</title>
+  <meta name="description" content="ব্যক্তিগত আয়, ব্যয় ও সঞ্চয়ের হিসাব">
+  <title>আমার হিসাব ২০২৭</title>
+  <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <main class="shell">
-    <section class="auth-card" id="authCard">
-      <div class="brand-mark">IF</div>
-      <p class="eyebrow">PERSONAL FINANCE</p>
-      <h1>Imran Finance <span>2027</span></h1>
-      <p class="muted">Your personal income, expenses and savings — organized.</p>
-      <form id="authForm">
-        <label>Email<input id="email" type="email" autocomplete="email" required></label>
-        <label>Password<input id="password" type="password" autocomplete="current-password" minlength="6" required></label>
-        <div class="actions"><button type="submit" id="loginBtn">Sign in</button><button type="button" class="secondary" id="signupBtn">Create account</button></div>
-        <p id="authMessage" class="message" aria-live="polite"></p>
-      </form>
-    </section>
-    <section id="dashboard" class="dashboard hidden">
-      <header class="topbar"><div><p class="eyebrow">PERSONAL FINANCE</p><h1>My Dashboard</h1></div><button id="logoutBtn" class="secondary">Sign out</button></header>
+    <section id="dashboard" class="dashboard">
+      <header class="topbar">
+        <div><p class="eyebrow">ব্যক্তিগত হিসাব</p><h1>আমার হিসাব <span>২০২৭</span></h1></div>
+        <button id="installBtn" class="secondary hidden" type="button">অ্যাপ হিসেবে যোগ</button>
+      </header>
+      <p class="offline-note" id="offlineNote">তথ্য এই ডিভাইসের ব্রাউজারে সংরক্ষিত হবে।</p>
       <div class="summary-grid">
-        <article class="summary"><span>Total income</span><strong id="incomeTotal">৳0.00</strong></article>
-        <article class="summary"><span>Total expenses</span><strong id="expenseTotal">৳0.00</strong></article>
-        <article class="summary balance"><span>Available balance</span><strong id="balanceTotal">৳0.00</strong></article>
+        <article class="summary"><span>মোট আয়</span><strong id="incomeTotal">৳০.০০</strong></article>
+        <article class="summary"><span>মোট ব্যয়</span><strong id="expenseTotal">৳০.০০</strong></article>
+        <article class="summary balance"><span>বর্তমান জমা</span><strong id="balanceTotal">৳০.০০</strong></article>
       </div>
-      <section class="panel"><h2>Add a transaction</h2>
+      <section class="panel"><h2>নতুন হিসাব যোগ করো</h2>
         <form id="transactionForm" class="transaction-form">
-          <label>Type<select id="type"><option value="income">Income</option><option value="expense">Expense</option></select></label>
-          <label>Amount (৳)<input id="amount" type="number" min="0.01" step="0.01" required></label>
-          <label>Category<input id="category" maxlength="40" placeholder="e.g. Pocket money" required></label>
-          <label>Date<input id="date" type="date" required></label>
-          <label class="wide">Note (optional)<input id="note" maxlength="160" placeholder="Short description"></label>
-          <button type="submit">Save transaction</button>
+          <label>হিসাবের ধরন<select id="type"><option value="income">আয়</option><option value="expense">ব্যয়</option></select></label>
+          <label>টাকার পরিমাণ (৳)<input id="amount" type="number" min="0.01" step="0.01" inputmode="decimal" required placeholder="যেমন: ১০০"></label>
+          <label>তারিখ<input id="date" type="date" required></label>
+          <label class="wide">বিস্তারিত (ঐচ্ছিক)<input id="note" maxlength="160" placeholder="কী কারণে আয় বা ব্যয় হয়েছে"></label>
+          <button type="submit">হিসাব সংরক্ষণ</button>
         </form><p id="transactionMessage" class="message" aria-live="polite"></p>
       </section>
-      <section class="panel"><div class="panel-heading"><h2>Recent transactions</h2><span id="recordCount" class="muted">0 records</span></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Category</th><th>Type</th><th>Amount</th><th></th></tr></thead><tbody id="transactionRows"></tbody></table></div><p id="emptyState" class="muted">No transactions yet. Add your first record above.</p></section>
-      <footer>Private personal records · Imran Finance 2027</footer>
+      <section class="panel"><div class="panel-heading"><h2>আগের হিসাবগুলো</h2><span id="recordCount" class="muted">০টি হিসাব</span></div>
+        <div class="table-wrap"><table><thead><tr><th>তারিখ</th><th>বিস্তারিত</th><th>ধরন</th><th>টাকা</th><th>মুছুন</th></tr></thead><tbody id="transactionRows"></tbody></table></div>
+        <p id="emptyState" class="muted">এখনো কোনো হিসাব যোগ করা হয়নি।</p>
+      </section>
+      <footer>ব্যক্তিগত হিসাব · তথ্য শুধু এই ডিভাইসে থাকবে</footer>
     </section>
   </main>
-  <script type="module" src="app.js"></script>
+  <script src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+  </script>
 </body>
 </html>
