@@ -327,3 +327,15 @@ button:active,.quick-nav a:active,.file-label:active{
 @media(max-width:700px){.command-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.command-grid button{min-height:106px;padding:12px!important}.showcase-bottom{gap:6px}.showcase-mini{padding:10px 7px}.live-clock{min-width:82px;padding:7px 8px;font-size:11px}}
 @media(max-width:420px){.top-actions{gap:6px}.live-clock{min-width:72px;font-size:10px}.command-grid button b{font-size:12px}.command-grid button small{font-size:9px}}
 @media(prefers-reduced-motion:reduce){.showcase-orbit{animation:none}.flow-fill{transition:none}}
+
+
+/* Cinematic first impression */
+@keyframes finance-rise{from{opacity:0;transform:translateY(13px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+.topbar{animation:finance-rise .65s cubic-bezier(.2,.8,.2,1) both}
+.quick-nav{animation:finance-rise .72s .08s cubic-bezier(.2,.8,.2,1) both}
+.dashboard .balance-card{animation:finance-rise .8s .14s cubic-bezier(.2,.8,.2,1) both}
+.dashboard .summary-grid{animation:finance-rise .85s .2s cubic-bezier(.2,.8,.2,1) both}
+.showcase-panel{animation:finance-rise .9s .24s cubic-bezier(.2,.8,.2,1) both}
+.brand-mark{animation:brand-arrive .85s .12s cubic-bezier(.2,.8,.2,1) both}
+@keyframes brand-arrive{0%{opacity:0;transform:scale(.65) rotate(-22deg)}70%{opacity:1;transform:scale(1.08) rotate(5deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
+@media(prefers-reduced-motion:reduce){.topbar,.quick-nav,.dashboard .balance-card,.dashboard .summary-grid,.showcase-panel,.brand-mark{animation:none!important}}
