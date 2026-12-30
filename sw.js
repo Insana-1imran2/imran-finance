@@ -1,5 +1,5 @@
 /* Offline-first service worker for Imran's Hishab */
-const CACHE_NAME = 'amar-hishab-v13';
+const CACHE_NAME = 'amar-hishab-v14';
 const APP_SHELL = ['./','./index.html','./style.css','./app.js','./manifest.webmanifest'];
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(APP_SHELL)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('amar-hishab-')&&key!==CACHE_NAME).map(key=>caches.delete(key)))).then(()=>self.clients.claim()))});
