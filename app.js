@@ -1,15 +1,37 @@
-import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
-import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
-import { getFirestore, collection, addDoc, query, orderBy, onSnapshot, deleteDoc, doc, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
-const firebaseConfig={apiKey:'AIzaSyDtpi6PnW6wHYtpkWrsowJHkZEqOLHH2tg',authDomain:'imran-finance-2027.firebaseapp.com',projectId:'imran-finance-2027',storageBucket:'imran-finance-2027.firebasestorage.app',messagingSenderId:'397251319995',appId:'1:397251319995:web:3e8cdabd264858bd9df19e',measurementId:'G-NHBP59HQT3'};
-const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),$=id=>document.getElementById(id);
-let stop=null,records=[];
-const money=n=>new Intl.NumberFormat('en-BD',{style:'currency',currency:'BDT'}).format(n);
-function errorText(e){const c=e?.code||'';if(c.includes('invalid-credential'))return'Email or password is incorrect.';if(c.includes('email-already-in-use'))return'Account already exists. Sign in.';if(c.includes('weak-password'))return'Password must have at least 6 characters.';if(c.includes('permission-denied'))return'Firestore permission denied. Check Firestore rules.';if(c.includes('operation-not-allowed'))return'Enable Email/Password in Firebase Authentication.';return e?.message||'Something went wrong.';}
-$('authForm').addEventListener('submit',async e=>{e.preventDefault();$('authMessage').textContent='';try{await signInWithEmailAndPassword(auth,$('email').value.trim(),$('password').value);}catch(x){$('authMessage').textContent=errorText(x);}});
-$('signupBtn').addEventListener('click',async()=>{try{await createUserWithEmailAndPassword(auth,$('email').value.trim(),$('password').value);}catch(x){$('authMessage').textContent=errorText(x);}});
-$('logoutBtn').addEventListener('click',()=>signOut(auth));
-$('date').value=new Date().toISOString().slice(0,10);
-$('transactionForm').addEventListener('submit',async e=>{e.preventDefault();const u=auth.currentUser,amount=Number($('amount').value);if(!u||!Number.isFinite(amount)||amount<=0)return;try{await addDoc(collection(db,'users',u.uid,'transactions'),{type:$('type').value,amount,category:$('category').value.trim(),date:$('date').value,note:$('note').value.trim(),createdAt:serverTimestamp()});$('transactionForm').reset();$('date').value=new Date().toISOString().slice(0,10);$('transactionMessage').textContent='Transaction saved.';}catch(x){$('transactionMessage').textContent=errorText(x);}});
-onAuthStateChanged(auth,u=>{if(stop){stop();stop=null;}$('authCard').classList.toggle('hidden',!!u);$('dashboard').classList.toggle('hidden',!u);if(!u){records=[];render();return;}stop=onSnapshot(query(collection(db,'users',u.uid,'transactions'),orderBy('date','desc')),s=>{records=s.docs.map(d=>({id:d.id,...d.data()}));render();},x=>$('transactionMessage').textContent=errorText(x));});
-function render(){const inc=records.filter(x=>x.type==='income').reduce((s,x)=>s+Number(x.amount||0),0),out=records.filter(x=>x.type==='expense').reduce((s,x)=>s+Number(x.amount||0),0);$('incomeTotal').textContent=money(inc);$('expenseTotal').textContent=money(out);$('balanceTotal').textContent=money(inc-out);$('recordCount').textContent=records.length+' records';$('emptyState').classList.toggle('hidden',records.length>0);$('transactionRows').replaceChildren();for(const x of records){const tr=document.createElement('tr');for(const v of [x.date||'',x.category||'',x.type||'',money(Number(x.amount||0))]){const td=document.createElement('td');td.textContent=v;if(v===x.type)td.className=x.type;tr.append(td);}const td=document.createElement('td'),b=document.createElement('button');b.className='delete-btn';b.textContent='Delete';b.onclick=async()=>{if(confirm('Delete this transaction?'))try{await deleteDoc(doc(db,'users',auth.currentUser.uid,'transactions',x.id));}catch(e){$('transactionMessage').textContent=errorText(e);}};td.append(b);tr.append(td);$('transactionRows').append(tr);}}
+const $=id=>document.getElementById(id);
+const KEY='imran-finance-local-v1';
+let records=[];
+const money=n=>'৳'+new Intl.NumberFormat('bn-BD',{minimumFractionDigits:2,maximumFractionDigits:2}).format(n);
+const today=()=>{const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)};
+function load(){try{const value=JSON.parse(localStorage.getItem(KEY)||'[]');records=Array.isArray(value)?value:[]}catch{records=[]}render()}
+function save(){localStorage.setItem(KEY,JSON.stringify(records));render()}
+$('date').value=today();
+$('transactionForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const amount=Number($('amount').value);
+ if(!Number.isFinite(amount)||amount<=0){$('transactionMessage').textContent='সঠিক টাকার পরিমাণ লিখো।';return}
+ records.unshift({id:Date.now().toString(36)+Math.random().toString(36).slice(2),type:$('type').value,amount,date:$('date').value,note:$('note').value.trim()});
+ try{save();$('transactionForm').reset();$('date').value=today();$('transactionMessage').textContent='হিসাব সংরক্ষণ হয়েছে।'}
+ catch(err){$('transactionMessage').textContent='ডিভাইসে জায়গা না থাকায় সংরক্ষণ করা যায়নি।'}
+});
+function render(){
+ const income=records.filter(x=>x.type==='income').reduce((s,x)=>s+Number(x.amount||0),0);
+ const expense=records.filter(x=>x.type==='expense').reduce((s,x)=>s+Number(x.amount||0),0);
+ $('incomeTotal').textContent=money(income);$('expenseTotal').textContent=money(expense);$('balanceTotal').textContent=money(income-expense);
+ $('recordCount').textContent=new Intl.NumberFormat('bn-BD').format(records.length)+'টি হিসাব';
+ $('emptyState').classList.toggle('hidden',records.length>0);$('transactionRows').replaceChildren();
+ for(const x of records){
+  const tr=document.createElement('tr');
+  const vals=[x.date||'',x.note||'—',x.type==='income'?'আয়':'ব্যয়',money(Number(x.amount||0))];
+  vals.forEach((v,i)=>{const td=document.createElement('td');td.textContent=v;if(i===2)td.className=x.type;tr.append(td)});
+  const td=document.createElement('td'),b=document.createElement('button');b.className='delete-btn';b.textContent='মুছুন';
+  b.addEventListener('click',()=>{if(confirm('এই হিসাবটি মুছে ফেলবে?')){records=records.filter(r=>r.id!==x.id);save()}});
+  td.append(b);tr.append(td);$('transactionRows').append(tr);
+ }
+}
+window.addEventListener('online',()=>{$('offlineNote').textContent='ইন্টারনেট সংযুক্ত আছে। হিসাব এই ডিভাইসেই সংরক্ষিত হচ্ছে।'});
+window.addEventListener('offline',()=>{$('offlineNote').textContent='অফলাইন মোড: হিসাব এই ডিভাইসেই সংরক্ষিত হচ্ছে।'});
+let installPrompt;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('installBtn').classList.remove('hidden')});
+$('installBtn').addEventListener('click',async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$('installBtn').classList.add('hidden')});
+load();
