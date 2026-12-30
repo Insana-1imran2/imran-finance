@@ -29,7 +29,7 @@ function load(){records=read(KEY);loans=read(LOAN_KEY);goals=read(GOAL_KEY);try{
 function save(){localStorage.setItem(KEY,JSON.stringify(records));render();renderMonthly();if(typeof renderExtras==='function')renderExtras()}
 function saveLoans(){localStorage.setItem(LOAN_KEY,JSON.stringify(loans));renderLoans();renderReminders();renderMonthly()}
 function saveGoals(){localStorage.setItem(GOAL_KEY,JSON.stringify(goals));renderGoals()}
-$('date').value=today();$('loanDate').value=today();$('repaymentDate').value=today();$('reportMonth').value=today().slice(0,7);
+$('date').value=today();$('loanDate').value=today();$('repaymentDate').value=today();$('reportMonth').value=today().slice(0,7);if($('receiptDate'))$('receiptDate').value=today();
 $('transactionForm').addEventListener('submit',async e=>{e.preventDefault();const amount=Number($('amount').value);if(!Number.isFinite(amount)||amount<=0){$('transactionMessage').textContent='সঠিক টাকার পরিমাণ লিখো।';return}const duplicate=records.some(r=>r.type===$('type').value&&Number(r.amount)===amount&&r.date===$('date').value&&(r.note||'').trim()===$('note').value.trim());if(duplicate&&!confirm('একই ধরনের একই টাকা ও বিবরণে হিসাব আছে। তবুও যোগ করবে?'))return;const file=$('receiptFile').files[0];let receipt='';if(file){if(file.size>900000){$('transactionMessage').textContent='ছবিটি ৯০০ কেবির কম করে দাও।';return}receipt=await fileToData(file)}records.unshift({id:makeId(),type:$('type').value,amount,date:$('date').value,note:$('note').value.trim(),account:$('entryAccount').value||'cash',receipt});try{save();logAction('লেনদেন যোগ',($('note').value||'লেনদেন')+' '+money(amount));$('transactionForm').reset();$('date').value=today();$('transactionMessage').textContent='হিসাব সংরক্ষণ হয়েছে।'}catch{$('transactionMessage').textContent='সংরক্ষণ করা যায়নি।'}});
 $('loanForm').addEventListener('submit',e=>{e.preventDefault();const amount=Number($('loanAmount').value);if(!Number.isFinite(amount)||amount<=0)return;$('loanMessage').textContent='';loans.unshift({id:makeId(),type:$('loanType').value,person:$('loanPerson').value.trim(),phone:$('loanPhone').value.trim(),amount,paid:0,date:$('loanDate').value,dueDate:$('loanDueDate').value,note:$('loanNote').value.trim()});try{saveLoans();$('loanForm').reset();$('loanDate').value=today();$('loanMessage').textContent='ধারের হিসাব সংরক্ষণ হয়েছে।'}catch{$('loanMessage').textContent='সংরক্ষণ করা যায়নি।'}});
 $('repaymentForm').addEventListener('submit',e=>{e.preventDefault();const loan=loans.find(x=>x.id===$('repaymentLoan').value),amount=Number($('repaymentAmount').value);if(!loan){$('repaymentMessage').textContent='একটি হিসাব বেছে নাও।';return}const due=Number(loan.amount)-Number(loan.paid||0);if(!Number.isFinite(amount)||amount<=0||amount>due){$('repaymentMessage').textContent='পরিশোধের পরিমাণ বাকি টাকার চেয়ে বেশি হতে পারবে না।';return}loan.paid=Number(loan.paid||0)+amount;loan.payments=Array.isArray(loan.payments)?loan.payments:[];loan.payments.push({amount,date:$('repaymentDate').value});try{saveLoans();$('repaymentForm').reset();$('repaymentDate').value=today();$('repaymentMessage').textContent='পরিশোধ সংরক্ষণ হয়েছে।'}catch{$('repaymentMessage').textContent='সংরক্ষণ করা যায়নি।'}});
@@ -70,7 +70,7 @@ load();
  if(!nav)return;
  const links=[...nav.querySelectorAll('a')];
  const sections=[...document.querySelectorAll('[data-page]')];
- const allowed=new Set(['dashboard','add-entry','loans','reports','savings']);
+ const allowed=new Set(['dashboard','add-entry','loans','reports','savings','receipts']);
  function showPage(){
   const requested=(location.hash||'#dashboard').slice(1);
   const page=allowed.has(requested)?requested:'dashboard';
@@ -104,3 +104,51 @@ $('calcBtn').addEventListener('click',()=>{const expr=prompt('হিসাব �
 $('voiceBtn').addEventListener('click',()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){$('utilityMessage').textContent='এই ব্রাউজারে ভয়েস টাইপিং সমর্থিত নয়।';return}const rec=new SR();rec.lang='bn-BD';rec.onresult=e=>{$('note').value=e.results[0][0].transcript;location.hash='#add-entry';$('utilityMessage').textContent='কথা থেকে বিবরণ লেখা হয়েছে।'};rec.onerror=()=>{$('utilityMessage').textContent='ভয়েস নেওয়া যায়নি। আবার চেষ্টা করো।'};rec.start();$('utilityMessage').textContent='এখন বলো…'});
 $('privacyBtn').addEventListener('click',()=>{extras.privacy=!extras.privacy;persistExtras()});
 $('themeSelect').addEventListener('change',()=>{extras.theme=$('themeSelect').value;persistExtras()});
+
+
+/* Premium receipt image generator — works offline */
+let latestReceiptUrl='';
+function receiptText(ctx,text,x,y,maxWidth,lineHeight,maxLines=3){
+ const words=String(text||'—').split(/\s+/);let line='',lines=[];
+ for(const word of words){const test=line?line+' '+word:word;if(ctx.measureText(test).width>maxWidth&&line){lines.push(line);line=word}else line=test}
+ if(line)lines.push(line);lines=lines.slice(0,maxLines);
+ lines.forEach((v,i)=>ctx.fillText(v,x,y+i*lineHeight));
+ return lines.length;
+}
+function buildReceiptImage(data){
+ const canvas=document.createElement('canvas');canvas.width=1200;canvas.height=1600;
+ const c=canvas.getContext('2d');c.fillStyle='#edf3f2';c.fillRect(0,0,1200,1600);
+ const bg=c.createLinearGradient(0,0,1200,1600);bg.addColorStop(0,'#e5f4ef');bg.addColorStop(.52,'#f6f8fb');bg.addColorStop(1,'#e4edf4');c.fillStyle=bg;c.fillRect(0,0,1200,1600);
+ c.save();c.shadowColor='rgba(15,45,55,.18)';c.shadowBlur=55;c.shadowOffsetY=25;c.fillStyle='#fff';c.beginPath();c.roundRect(70,70,1060,1460,38);c.fill();c.restore();
+ c.save();c.beginPath();c.roundRect(70,70,1060,1460,38);c.clip();
+ const head=c.createLinearGradient(70,70,1130,470);head.addColorStop(0,'#071d31');head.addColorStop(.58,'#075c50');head.addColorStop(1,'#0aa879');c.fillStyle=head;c.fillRect(70,70,1060,390);
+ c.fillStyle='rgba(255,255,255,.08)';c.beginPath();c.arc(1030,150,210,0,Math.PI*2);c.fill();c.strokeStyle='rgba(255,255,255,.2)';c.lineWidth=2;c.beginPath();c.arc(1030,150,160,0,Math.PI*2);c.stroke();
+ c.textAlign='left';c.fillStyle='#c6f8e4';c.font='600 25px sans-serif';c.fillText('PERSONAL FINANCE RECORD',125,145);
+ c.fillStyle='#fff';c.font='700 58px sans-serif';c.fillText('ইমরানের হিসাব ২০২৭',125,230);
+ c.fillStyle='#d9fff0';c.font='400 28px sans-serif';c.fillText('ব্যক্তিগত লেনদেনের রশীদ',125,290);
+ c.fillStyle='rgba(255,255,255,.17)';c.strokeStyle='rgba(255,255,255,.38)';c.lineWidth=2;c.beginPath();c.roundRect(125,335,360,68,18);c.fill();c.stroke();
+ c.fillStyle='#fff';c.font='700 26px sans-serif';c.fillText('রশীদ নং  '+data.number,150,380);
+ c.restore();
+ c.fillStyle='#78918a';c.font='600 22px sans-serif';c.fillText('লেনদেনের ধরন',125,525);
+ c.fillStyle='#183b35';c.font='700 38px sans-serif';c.fillText(data.reason,125,585);
+ c.fillStyle='#f0f8f4';c.beginPath();c.roundRect(125,635,950,210,25);c.fill();
+ c.fillStyle='#638078';c.font='600 23px sans-serif';c.fillText('মোট টাকার পরিমাণ',165,700);
+ c.fillStyle='#087653';c.font='700 68px sans-serif';c.fillText(data.amount,165,790);
+ c.strokeStyle='#e5eeea';c.lineWidth=2;c.beginPath();c.moveTo(125,900);c.lineTo(1075,900);c.stroke();
+ const fields=[['প্রদানকারী',data.payer],['গ্রহণকারী',data.receiver],['তারিখ',data.date],['লেনদেনের মাধ্যম',data.method],['বিস্তারিত',data.details],['অতিরিক্ত মন্তব্য',data.memo]];
+ let y=970;
+ for(const [label,value] of fields){c.fillStyle='#80918d';c.font='600 22px sans-serif';c.fillText(label,135,y);c.fillStyle='#203a35';c.font='600 27px sans-serif';const lines=receiptText(c,value||'উল্লেখ নেই',430,y,610,36,2);y+=Math.max(76,lines*36+35);if(y>1320)break}
+ c.strokeStyle='#dce8e3';c.setLineDash([8,9]);c.beginPath();c.moveTo(125,1370);c.lineTo(1075,1370);c.stroke();c.setLineDash([]);
+ c.fillStyle='#78918a';c.font='500 20px sans-serif';c.fillText('এই রশীদ ব্যক্তিগত হিসাব সংরক্ষণের জন্য তৈরি।',125,1425);
+ c.fillStyle='#087653';c.font='700 23px sans-serif';c.fillText('ইমরানের হিসাব ২০২৭',125,1480);
+ c.textAlign='right';c.fillStyle='#8a9b96';c.font='500 18px sans-serif';c.fillText('ডিভাইসে তৈরি · অফলাইন সমর্থিত',1075,1480);
+ return canvas.toDataURL('image/png');
+}
+$('receiptForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const amount=Number($('receiptAmount').value);
+ if(!Number.isFinite(amount)||amount<=0){$('receiptMessage').textContent='সঠিক টাকার পরিমাণ লিখো।';return}
+ const data={number:'IMR-'+today().replace(/-/g,'')+'-'+Math.random().toString(36).slice(2,6).toUpperCase(),reason:$('receiptReason').value,amount:money(amount),payer:$('receiptPayer').value.trim(),receiver:$('receiptReceiver').value.trim(),date:$('receiptDate').value,method:$('receiptMethod').value.trim(),details:$('receiptDetails').value.trim(),memo:$('receiptMemo').value.trim()};
+ try{latestReceiptUrl=buildReceiptImage(data);$('receiptImage').src=latestReceiptUrl;$('receiptPreview').classList.remove('hidden');$('receiptMessage').textContent='রশীদ তৈরি হয়েছে। নিচের বাটনে চাপ দিয়ে PNG ছবি সেভ করো।';$('receiptPreview').scrollIntoView({behavior:'smooth',block:'nearest'});}catch(err){$('receiptMessage').textContent='রশীদ তৈরি করা যায়নি। আবার চেষ্টা করো।'}
+});
+$('receiptDownload').addEventListener('click',()=>{if(!latestReceiptUrl)return;const a=document.createElement('a');a.href=latestReceiptUrl;a.download='Imran-Receipt-'+today()+'.png';document.body.append(a);a.click();a.remove();});
