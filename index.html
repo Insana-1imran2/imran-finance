@@ -44,7 +44,7 @@
       <label>হিসাবের ধরন<select id="type"><option value="income">আয়</option><option value="expense">ব্যয়</option></select></label>
       <label>টাকার পরিমাণ (৳)<input id="amount" type="number" min="0.01" step="0.01" inputmode="decimal" required placeholder="যেমন: ১০০"></label>
       <label>তারিখ<input id="date" type="date" required></label>
-      <label class="wide">বিস্তারিত (ঐচ্ছিক)<input id="note" maxlength="160" placeholder="কী কারণে আয় বা ব্যয় হয়েছে"></label><label class="wide">রসিদ / বিলের ছবি (ঐচ্ছিক)<input id="receiptFile" type="file" accept="image/*"></label>
+      <label class="wide">বিস্তারিত (ঐচ্ছিক)<input id="note" maxlength="160" placeholder="কী কারণে আয় বা ব্যয় হয়েছে"></label><label>টাকা রাখার জায়গা<select id="entryAccount"></select></label><label class="wide">রসিদ / বিলের ছবি (ঐচ্ছিক)<input id="receiptFile" type="file" accept="image/*"></label>
       <button type="submit">হিসাব সংরক্ষণ <span aria-hidden="true">→</span></button>
     </form>
     <p id="transactionMessage" class="message" aria-live="polite"></p>
@@ -129,7 +129,7 @@
       <article class="tool-card"><h3>খসড়া হিসাব</h3><form id="draftForm" class="mini-form"><input id="draftText" required maxlength="120" placeholder="পরে যোগ করার হিসাব"><input id="draftAmount" type="number" min="0" step=".01" placeholder="আনুমানিক টাকা"><button>খসড়া রাখো</button></form><div id="draftList"></div></article>
       <article class="tool-card"><h3>হিসাবের ক্যালেন্ডার</h3><input id="calendarMonth" type="month"><div id="calendarList"></div></article>
       <article class="tool-card"><h3>হিসাবের সরঞ্জাম</h3><div class="tool-actions"><button id="calcBtn" type="button">ক্যালকুলেটর</button><button id="voiceBtn" type="button">🎙️ ভয়েসে লিখো</button><button id="privacyBtn" type="button">টাকা লুকাও</button></div><p id="utilityMessage" class="message" aria-live="polite"></p><label>রঙের ধরন<select id="themeSelect"><option value="default">স্বাভাবিক</option><option value="midnight">মিডনাইট</option><option value="mint">মিন্ট</option><option value="rose">রোজ</option></select></label></article>
-      <article class="tool-card"><h3>পরিবর্তনের ইতিহাস</h3><div id="auditList"></div></article>
+      <article class="tool-card"><h3>গুরুত্বপূর্ণ হিসাব</h3><div id="favoriteList"></div></article><article class="tool-card"><h3>পরিবর্তনের ইতিহাস</h3><div id="auditList"></div></article>
       <article class="tool-card"><h3>বাজেট ও ডুপ্লিকেট সতর্কতা</h3><p class="muted">একই তারিখ, ধরন, টাকা ও বিবরণের হিসাব আবার যোগ করলে সতর্ক করবে। বাজেটের সীমা ছাড়ালে এখানে দেখাবে।</p><div id="warningList"></div></article>
     </div>
   </section>
