@@ -7,7 +7,7 @@
   <meta name="description" content="ইমরানের ব্যক্তিগত আয়, ব্যয়, ধার-পাওনা ও সঞ্চয়ের হিসাব">
   <title>ইমরানের হিসাব ২০২৭</title>
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="stylesheet" href="style.css?v=analytics-premium-20261230">
+  <link rel="stylesheet" href="style.css?v=all-tools-20261230">
 </head>
 <body>
 <main class="shell">
@@ -44,7 +44,7 @@
       <label>হিসাবের ধরন<select id="type"><option value="income">আয়</option><option value="expense">ব্যয়</option></select></label>
       <label>টাকার পরিমাণ (৳)<input id="amount" type="number" min="0.01" step="0.01" inputmode="decimal" required placeholder="যেমন: ১০০"></label>
       <label>তারিখ<input id="date" type="date" required></label>
-      <label class="wide">বিস্তারিত (ঐচ্ছিক)<input id="note" maxlength="160" placeholder="কী কারণে আয় বা ব্যয় হয়েছে"></label>
+      <label class="wide">বিস্তারিত (ঐচ্ছিক)<input id="note" maxlength="160" placeholder="কী কারণে আয় বা ব্যয় হয়েছে"></label><label class="wide">রসিদ / বিলের ছবি (ঐচ্ছিক)<input id="receiptFile" type="file" accept="image/*"></label>
       <button type="submit">হিসাব সংরক্ষণ <span aria-hidden="true">→</span></button>
     </form>
     <p id="transactionMessage" class="message" aria-live="polite"></p>
@@ -118,9 +118,25 @@
     <p id="backupMessage" class="message" aria-live="polite"></p>
   </section>
 
+
+  <section id="extra-tools" class="panel" data-page="dashboard">
+    <div class="section-heading"><div><span class="section-kicker">MORE CONTROL</span><h2>অতিরিক্ত হিসাবের সরঞ্জাম</h2><p>এক জায়গায় হিসাবের আরও নিয়ন্ত্রণ।</p></div><span class="heading-icon">✦</span></div>
+    <div class="tool-grid">
+      <article class="tool-card"><h3>টাকার জায়গা / অ্যাকাউন্ট</h3><form id="accountForm" class="mini-form"><input id="accountName" required maxlength="40" placeholder="যেমন: নগদ, ব্যাংক, বিকাশ"><input id="accountOpening" type="number" min="0" step=".01" placeholder="শুরুর টাকা (৳)"><button>অ্যাকাউন্ট যোগ</button></form><div id="accountList"></div></article>
+      <article class="tool-card"><h3>মাসিক বাজেট</h3><form id="budgetForm" class="mini-form"><input id="budgetName" required maxlength="40" placeholder="খাতের নাম"><input id="budgetAmount" type="number" min="1" step=".01" required placeholder="মাসিক সীমা (৳)"><button>বাজেট যোগ</button></form><div id="budgetList"></div></article>
+      <article class="tool-card"><h3>নিয়মিত লেনদেন</h3><form id="recurringForm" class="mini-form"><select id="recurringType"><option value="expense">নিয়মিত ব্যয়</option><option value="income">নিয়মিত আয়</option></select><input id="recurringName" required placeholder="বিবরণ"><input id="recurringAmount" type="number" min=".01" step=".01" required placeholder="টাকা (৳)"><select id="recurringFrequency"><option value="monthly">প্রতি মাসে</option><option value="weekly">প্রতি সপ্তাহে</option></select><button>নিয়মিত হিসাব যোগ</button></form><div id="recurringList"></div></article>
+      <article class="tool-card"><h3>নিজের অ্যাকাউন্টে টাকা স্থানান্তর</h3><form id="transferForm" class="mini-form"><select id="transferFrom" required></select><select id="transferTo" required></select><input id="transferAmount" type="number" min=".01" step=".01" required placeholder="টাকার পরিমাণ"><button>স্থানান্তর</button></form><p id="transferMessage" class="message"></p></article>
+      <article class="tool-card"><h3>খসড়া হিসাব</h3><form id="draftForm" class="mini-form"><input id="draftText" required maxlength="120" placeholder="পরে যোগ করার হিসাব"><input id="draftAmount" type="number" min="0" step=".01" placeholder="আনুমানিক টাকা"><button>খসড়া রাখো</button></form><div id="draftList"></div></article>
+      <article class="tool-card"><h3>হিসাবের ক্যালেন্ডার</h3><input id="calendarMonth" type="month"><div id="calendarList"></div></article>
+      <article class="tool-card"><h3>হিসাবের সরঞ্জাম</h3><div class="tool-actions"><button id="calcBtn" type="button">ক্যালকুলেটর</button><button id="voiceBtn" type="button">🎙️ ভয়েসে লিখো</button><button id="privacyBtn" type="button">টাকা লুকাও</button></div><p id="utilityMessage" class="message" aria-live="polite"></p><label>রঙের ধরন<select id="themeSelect"><option value="default">স্বাভাবিক</option><option value="midnight">মিডনাইট</option><option value="mint">মিন্ট</option><option value="rose">রোজ</option></select></label></article>
+      <article class="tool-card"><h3>পরিবর্তনের ইতিহাস</h3><div id="auditList"></div></article>
+      <article class="tool-card"><h3>বাজেট ও ডুপ্লিকেট সতর্কতা</h3><p class="muted">একই তারিখ, ধরন, টাকা ও বিবরণের হিসাব আবার যোগ করলে সতর্ক করবে। বাজেটের সীমা ছাড়ালে এখানে দেখাবে।</p><div id="warningList"></div></article>
+    </div>
+  </section>
+
   <footer><strong>ইমরানের হিসাব ২০২৭</strong><span>তোমার তথ্য তোমার ডিভাইসেই থাকে · ব্যক্তিগত ব্যবহারের জন্য</span></footer>
 </main>
-<script src="app.js?v=analytics-premium-20261230"></script>
+<script src="app.js?v=all-tools-20261230"></script>
 <script>if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));</script>
 </body>
 </html>
