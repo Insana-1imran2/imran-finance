@@ -293,3 +293,37 @@ button:active,.quick-nav a:active,.file-label:active{
 .advanced-card{padding:18px}
 .advanced-card form button,.ledger-controls button{margin-top:4px}
 @media(max-width:650px){.quick-nav{gap:10px;padding:13px 3px 18px}.quick-nav a{padding:11px 17px;font-size:13px}.advanced-grid{gap:14px}.advanced-card{padding:15px}}
+
+
+/* FINANCE OS 2.0 — cinematic command center */
+.live-clock{display:inline-flex;align-items:center;justify-content:center;min-width:92px;padding:8px 12px;border:1px solid rgba(255,255,255,.22);border-radius:12px;background:rgba(255,255,255,.09);color:#e7fff6;font-variant-numeric:tabular-nums;font-size:13px;font-weight:750;letter-spacing:.5px;box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+.welcome-date{margin:5px 0 0;color:#82949a;font-size:12px}
+.showcase-panel{overflow:hidden}
+.showcase-head,.flow-heading{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.showcase-head h2{margin:5px 0;color:#183d35;font-size:clamp(19px,3vw,25px);letter-spacing:-.5px}
+.showcase-head p,.flow-heading p{margin:4px 0 0;color:#7b8f8d;font-size:12px}
+.showcase-orbit{display:grid;place-items:center;flex:0 0 48px;height:48px;border:1px solid rgba(255,255,255,.95);border-radius:17px;background:linear-gradient(145deg,#eafff5,#c6f3df);color:#07835e;font-size:25px;box-shadow:0 10px 25px rgba(8,125,87,.15),inset 0 1px 0 #fff;animation:orbit-glow 4s ease-in-out infinite}
+.command-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin:20px 0}
+.command-grid button{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0;min-height:116px;padding:14px 12px!important;border:1px solid rgba(255,255,255,.96)!important;border-radius:17px!important;background:linear-gradient(145deg,rgba(255,255,255,.85),rgba(230,247,240,.58))!important;color:#214c40!important;box-shadow:0 12px 28px rgba(17,58,52,.09),inset 0 1px 0 #fff!important;text-align:left}
+.command-grid button>span{display:grid;place-items:center;width:34px;height:34px;margin-bottom:3px;border-radius:12px;background:linear-gradient(145deg,#e7fff4,#c9f2df);color:#087653;font-size:21px}
+.command-grid button b{font-size:13px}.command-grid button small{color:#82938f;font-size:10px;font-weight:500}
+.command-grid button:hover{transform:translateY(-3px)!important;box-shadow:0 18px 32px rgba(17,58,52,.14),inset 0 1px 0 #fff!important}
+.flow-heading{margin:19px 0 12px}.flow-heading h3{margin:0;color:#21483d;font-size:15px}.flow-heading>span{padding:6px 10px;border-radius:20px;background:rgba(224,247,237,.8);color:#087653;font-size:11px;font-weight:750}
+.money-flow{display:grid;gap:13px;padding:16px;border:1px solid rgba(255,255,255,.95);border-radius:17px;background:linear-gradient(145deg,rgba(255,255,255,.66),rgba(232,246,241,.45));box-shadow:inset 0 1px 0 #fff}
+.flow-item{min-width:0}.flow-label{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:7px;color:#617a72;font-size:12px}.flow-label strong{color:#244f41;font-size:13px;font-variant-numeric:tabular-nums}
+.flow-track{height:11px;overflow:hidden;border-radius:20px;background:rgba(142,166,158,.18);box-shadow:inset 0 2px 4px rgba(24,54,49,.08)}
+.flow-fill{display:block;height:100%;min-width:2px;border-radius:20px;transition:width .65s cubic-bezier(.2,.8,.2,1)}
+.flow-fill.income{background:linear-gradient(90deg,#7ce5bd,#078d64);box-shadow:0 2px 10px rgba(8,145,100,.2)}
+.flow-fill.expense{background:linear-gradient(90deg,#ffd0c6,#e97870);box-shadow:0 2px 10px rgba(220,111,100,.18)}
+.showcase-bottom{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:13px}
+.showcase-mini{min-width:0;padding:12px;border:1px solid rgba(255,255,255,.92);border-radius:14px;background:rgba(255,255,255,.48);box-shadow:inset 0 1px 0 #fff}
+.showcase-mini span{display:block;color:#83948f;font-size:10px}.showcase-mini strong{display:block;margin-top:5px;color:#245846;font-size:clamp(11px,2vw,14px);overflow-wrap:anywhere}
+.experience-tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}
+.experience-tools button{min-height:39px;padding:9px 13px!important;font-size:11px!important}
+.about-panel{margin-top:12px;padding:16px;border:1px solid rgba(255,255,255,.95);border-radius:16px;background:linear-gradient(135deg,rgba(255,255,255,.78),rgba(224,245,236,.62));box-shadow:0 12px 26px rgba(17,58,52,.08),inset 0 1px 0 #fff}
+.about-panel h3{margin:0 0 8px;color:#087653;letter-spacing:.8px;font-size:14px}.about-panel p{margin:6px 0;color:#617a72;font-size:12px;line-height:1.7}
+.brand-mark{cursor:pointer;transition:transform .25s ease,box-shadow .25s ease}.brand-mark:active{transform:rotate(-10deg) scale(.9)}
+@keyframes orbit-glow{0%,100%{transform:translateY(0) rotate(0);box-shadow:0 10px 25px rgba(8,125,87,.13),inset 0 1px 0 #fff}50%{transform:translateY(-3px) rotate(8deg);box-shadow:0 15px 30px rgba(8,125,87,.22),inset 0 1px 0 #fff}}
+@media(max-width:700px){.command-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.command-grid button{min-height:106px;padding:12px!important}.showcase-bottom{gap:6px}.showcase-mini{padding:10px 7px}.live-clock{min-width:82px;padding:7px 8px;font-size:11px}}
+@media(max-width:420px){.top-actions{gap:6px}.live-clock{min-width:72px;font-size:10px}.command-grid button b{font-size:12px}.command-grid button small{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.showcase-orbit{animation:none}.flow-fill{transition:none}}
