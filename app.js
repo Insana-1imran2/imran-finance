@@ -27,3 +27,32 @@ $('printReportBtn').addEventListener('click',()=>{const month=$('reportMonth').v
 window.addEventListener('online',()=>$('offlineNote').textContent='ইন্টারনেট সংযুক্ত আছে। হিসাব এই ডিভাইসেই সংরক্ষিত হচ্ছে।');window.addEventListener('offline',()=>$('offlineNote').textContent='অফলাইন মোড: হিসাব এই ডিভাইসেই সংরক্ষিত হচ্ছে।');
 let installPrompt;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('installBtn').classList.remove('hidden')});$('installBtn').addEventListener('click',async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$('installBtn').classList.add('hidden')});
 load();
+
+/* Separate-page navigation */
+(function(){
+ const nav=document.querySelector('.quick-nav');
+ if(!nav)return;
+ const links=[...nav.querySelectorAll('a')];
+ const sections=[...document.querySelectorAll('[data-page]')];
+ const allowed=new Set(['dashboard','add-entry','loans','reports','savings']);
+ function showPage(){
+  const requested=(location.hash||'#dashboard').slice(1);
+  const page=allowed.has(requested)?requested:'dashboard';
+  document.body.dataset.page=page;
+  sections.forEach(section=>{section.hidden=section.dataset.page!==page});
+  links.forEach(link=>{
+   const active=link.getAttribute('href')==='#'+page;
+   link.classList.toggle('active',active);
+   if(active)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+ }
+ links.forEach(link=>link.addEventListener('click',event=>{
+  const target=link.getAttribute('href');
+  if(!target||!target.startsWith('#'))return;
+  event.preventDefault();
+  if(location.hash===target)showPage();else location.hash=target;
+ }));
+ window.addEventListener('hashchange',showPage);
+ showPage();
+})();
