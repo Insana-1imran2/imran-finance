@@ -16,7 +16,7 @@
       <div class="brand-mark" aria-hidden="true">ই</div>
       <div><p class="eyebrow">PERSONAL FINANCE · ২০২৭</p><h1>ইমরানের হিসাব <span>২০২৭</span></h1><p class="subline">নিজের টাকার হিসাব, নিজের নিয়ন্ত্রণে।</p></div>
     </div>
-    <div class="top-actions"><span class="offline-pill"><i></i> অফলাইন প্রস্তুত</span><button id="installBtn" class="install-btn hidden" type="button">অ্যাপ হিসেবে যোগ</button></div>
+    <div class="top-actions"><span class="live-clock" id="liveClock">--:--:--</span><span class="offline-pill"><i></i> অফলাইন প্রস্তুত</span><button id="installBtn" class="install-btn hidden" type="button">অ্যাপ হিসেবে যোগ</button></div>
   </header>
 
   <nav class="quick-nav" aria-label="হিসাবের বিভাগ">
@@ -24,7 +24,7 @@
   </nav>
 
   <section id="dashboard" class="dashboard" data-page="dashboard">
-    <div class="welcome-row"><div><p class="eyebrow dark">তোমার আর্থিক চিত্র</p><h2>আজকের হিসাব</h2></div><span class="year-chip">২০২৭</span></div>
+    <div class="welcome-row"><div><p class="eyebrow dark">তোমার আর্থিক চিত্র</p><h2>আজকের হিসাব</h2><p class="welcome-date" id="welcomeDate">তোমার ব্যক্তিগত অর্থ ব্যবস্থাপনা</p></div><span class="year-chip">২০২৭</span></div>
     <article class="balance-card">
       <div class="balance-top"><span>বর্তমান জমা</span><span class="balance-icon" aria-hidden="true">৳</span></div>
       <strong id="balanceTotal">৳০.০০</strong>
@@ -36,6 +36,30 @@
       <article class="summary expense-card"><div class="summary-label"><span class="mini-icon">↘</span><span>মোট ব্যয়</span></div><strong id="expenseTotal">৳০.০০</strong><small>সর্বমোট খরচ</small></article>
     </div>
     <p class="offline-note" id="offlineNote">তথ্য এই ডিভাইসের ব্রাউজারে সংরক্ষিত হবে। ইন্টারনেট ছাড়াও হিসাব করা যাবে।</p>
+  </section>
+
+  <section id="showcase" class="panel showcase-panel" data-page="dashboard">
+    <div class="showcase-head"><div><span class="section-kicker">FINANCE OS · CONTROL CENTER</span><h2>তোমার অর্থের কমান্ড সেন্টার</h2><p>দ্রুত কাজ, লাইভ চিত্র ও প্রয়োজনীয় শর্টকাট।</p></div><span class="showcase-orbit">✦</span></div>
+    <div class="command-grid">
+      <button type="button" data-go="#add-entry"><span>＋</span><b>নতুন হিসাব</b><small>আয় বা ব্যয় যোগ</small></button>
+      <button type="button" data-go="#loans"><span>⇄</span><b>ধার-পাওনা</b><small>বাকি হিসাব দেখো</small></button>
+      <button type="button" data-go="#reports"><span>▥</span><b>রিপোর্ট</b><small>আয়-ব্যয়ের বিশ্লেষণ</small></button>
+      <button type="button" data-go="#intelligence"><span>✧</span><b>স্মার্ট বিশ্লেষণ</b><small>আর্থিক বুদ্ধিমত্তা</small></button>
+    </div>
+    <div class="flow-heading"><div><h3>টাকার প্রবাহ</h3><p>এই মাসের আয় ও ব্যয়ের তুলনা</p></div><span id="flowMonth"></span></div>
+    <div id="moneyFlow" class="money-flow"></div>
+    <div class="showcase-bottom">
+      <article class="showcase-mini"><span>আজকের দিন</span><strong id="todayLabel">—</strong></article>
+      <article class="showcase-mini"><span>মোট লেনদেন</span><strong id="totalTransactions">০</strong></article>
+      <article class="showcase-mini"><span>অ্যাপ সংস্করণ</span><strong>2.0 · FINANCE OS</strong></article>
+    </div>
+    <div class="experience-tools">
+      <button id="soundToggle" type="button" class="outline-btn" aria-pressed="false">♫ সাউন্ড: বন্ধ</button>
+      <button id="aboutToggle" type="button" class="outline-btn">অ্যাপ পরিচিতি</button>
+      <button id="updateInfo" type="button" class="outline-btn">আপডেট তথ্য</button>
+    </div>
+    <div id="aboutPanel" class="about-panel hidden"><h3>IMRAN'S FINANCE OS</h3><p>ইমরানের ব্যক্তিগত অর্থ ব্যবস্থাপনা। আয়, ব্যয়, ধার-পাওনা, সঞ্চয় ও আর্থিক বিশ্লেষণ—সব এক জায়গায়।</p><p><b>নির্মাতা:</b> Imran Sarker</p><p><b>সংস্করণ:</b> 2.0 · Finance OS</p></div>
+    <p id="showcaseMessage" class="message" aria-live="polite"></p>
   </section>
 
   <section id="add-entry" class="panel" data-page="add-entry">
