@@ -70,7 +70,7 @@ load();
  if(!nav)return;
  const links=[...nav.querySelectorAll('a')];
  const sections=[...document.querySelectorAll('[data-page]')];
- const allowed=new Set(['dashboard','add-entry','loans','reports','savings','receipts']);
+ const allowed=new Set(['dashboard','intelligence','add-entry','loans','reports','savings','receipts']);
  function showPage(){
   const requested=(location.hash||'#dashboard').slice(1);
   const page=allowed.has(requested)?requested:'dashboard';
