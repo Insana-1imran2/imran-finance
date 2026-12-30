@@ -225,3 +225,35 @@ button:not(.delete-btn){box-shadow:0 12px 25px rgba(5,112,80,.22),inset 0 1.5px 
 input,select{backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
 @media(max-width:650px){.quick-nav{background:rgba(247,252,250,.78)!important;backdrop-filter:blur(38px) saturate(210%)!important;-webkit-backdrop-filter:blur(38px) saturate(210%)!important}.panel,.summary{backdrop-filter:blur(28px) saturate(185%)!important;-webkit-backdrop-filter:blur(28px) saturate(185%)!important}}
 @media(prefers-reduced-transparency:reduce){.panel,.summary,.quick-nav{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:rgba(255,255,255,.96)!important}}
+
+
+/* Touch feedback — soft press, liquid ripple and release */
+:root{-webkit-tap-highlight-color:transparent}
+button,.quick-nav a,.file-label{position:relative;isolation:isolate;overflow:hidden;touch-action:manipulation}
+button:after,.quick-nav a:after,.file-label:after{
+ content:"";position:absolute;left:50%;top:50%;width:12px;height:12px;
+ border-radius:50%;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.2);
+ background:radial-gradient(circle,rgba(255,255,255,.72) 0%,rgba(255,255,255,.25) 42%,transparent 72%);
+}
+button:active:after,.quick-nav a:active:after,.file-label:active:after{
+ opacity:1;animation:touch-ripple .52s ease-out forwards;
+}
+button:active,.quick-nav a:active,.file-label:active{
+ transform:scale(.965)!important;filter:brightness(1.045);
+ transition:transform .12s ease,filter .12s ease!important;
+}
+.quick-nav a.active:active{transform:scale(.94) translateY(-2px)!important}
+.panel,.summary,.balance-card,.report-stat,.goal-card,.reminder-card{
+ transition:transform .26s cubic-bezier(.2,.8,.2,1),box-shadow .28s ease,filter .25s ease!important;
+}
+.panel:active,.summary:active,.report-stat:active,.goal-card:active,.reminder-card:active{
+ transform:scale(.992);filter:brightness(1.025);
+}
+@keyframes touch-ripple{
+ 0%{opacity:.72;transform:translate(-50%,-50%) scale(.2)}
+ 100%{opacity:0;transform:translate(-50%,-50%) scale(18)}
+}
+@media(prefers-reduced-motion:reduce){
+ button:active,.quick-nav a:active,.file-label:active,.panel:active,.summary:active{transform:none!important}
+ button:active:after,.quick-nav a:active:after,.file-label:active:after{animation:none!important;opacity:0}
+}
