@@ -20,7 +20,7 @@
   </header>
 
   <nav class="quick-nav" aria-label="হিসাবের বিভাগ">
-    <a href="#dashboard">ওভারভিউ</a><a href="#intelligence">স্মার্ট বিশ্লেষণ</a><a href="#add-entry">নতুন হিসাব</a><a href="#loans">ধার-পাওনা</a><a href="#reports">রিপোর্ট</a><a href="#savings">সঞ্চয়</a><a href="#receipts">রশীদ তৈরি</a>
+    <a href="#dashboard">ওভারভিউ</a><a href="#intelligence">স্মার্ট বিশ্লেষণ</a><a href="#add-entry">নতুন হিসাব</a><a href="#loans">ধার-পাওনা</a><a href="#reports">রিপোর্ট</a><a href="#savings">সঞ্চয়</a><a href="#receipts">রশীদ তৈরি</a><a href="#imran-lab">IMRAN LAB</a>
   </nav>
 
   <section id="dashboard" class="dashboard" data-page="dashboard">
@@ -177,7 +177,20 @@
   </section>
 
 
-  <section id="intelligence" class="panel advanced-panel" data-page="intelligence">
+
+  <section id="imran-lab" class="panel lab-shell" data-page="imran-lab">
+    <div class="lab-hero"><div><span class="section-kicker">EXPERIMENT · CREATE · PLAY</span><h2>IMRAN LAB</h2><p>হিসাবের বাইরে ছোট ছোট ডিজিটাল পরীক্ষা, সৃজনশীল টুল ও মজার অভিজ্ঞতা।</p></div><div class="lab-orb" aria-hidden="true"><span>✦</span></div></div>
+    <div class="lab-grid">
+      <article class="lab-card"><div class="lab-card-top"><span class="lab-icon">◈</span><span class="lab-tag">DESIGN TOOL</span></div><h3>Gradient Studio</h3><p>নিজের পছন্দের দুই রঙ দিয়ে ব্যাকগ্রাউন্ড বানাও।</p><div class="gradient-preview" id="labGradientPreview"></div><div class="lab-colors"><label>প্রথম রং<input id="labColorA" type="color" value="#0b1726"></label><label>দ্বিতীয় রং<input id="labColorB" type="color" value="#16a477"></label></div><button type="button" id="labCopyGradient">CSS কপি করো</button><p class="lab-feedback" id="labGradientMessage" aria-live="polite"></p></article>
+      <article class="lab-card"><div class="lab-card-top"><span class="lab-icon">⌁</span><span class="lab-tag">QUICK TOOL</span></div><h3>দ্রুত কনভার্টার</h3><p>দৈনন্দিন একক রূপান্তর করো।</p><label>মান<input id="labConvertValue" type="number" value="1" step="any"></label><div class="lab-convert-row"><select id="labConvertFrom"><option value="km">কিলোমিটার</option><option value="m">মিটার</option><option value="cm">সেন্টিমিটার</option><option value="kg">কিলোগ্রাম</option><option value="g">গ্রাম</option><option value="mile">মাইল</option></select><span>→</span><select id="labConvertTo"><option value="m">মিটার</option><option value="km">কিলোমিটার</option><option value="cm">সেন্টিমিটার</option><option value="kg">কিলোগ্রাম</option><option value="g">গ্রাম</option><option value="mile">মাইল</option></select></div><output class="lab-output" id="labConvertResult">১ মিটার</output></article>
+      <article class="lab-card"><div class="lab-card-top"><span class="lab-icon">⚄</span><span class="lab-tag">RANDOMIZER</span></div><h3>সিদ্ধান্ত চাকা</h3><p>কয়েকটি বিকল্প লিখে দৈবভাবে একটি বেছে নাও।</p><textarea id="labChoices" rows="3" placeholder="যেমন: বই পড়া, ছবি আঁকা, হাঁটা"></textarea><button type="button" id="labPickChoice">একটি বেছে দাও</button><div class="lab-result" id="labChoiceResult">✦ তোমার নির্বাচনের অপেক্ষায়</div></article>
+      <article class="lab-card"><div class="lab-card-top"><span class="lab-icon">◷</span><span class="lab-tag">FOCUS MODE</span></div><h3>ফোকাস টাইমার</h3><p>পড়াশোনা বা কাজে মনোযোগের সময় নির্ধারণ করো।</p><div class="lab-timer" id="labTimer">২৫:০০</div><div class="lab-timer-actions"><button type="button" id="labTimerStart">শুরু</button><button type="button" class="lab-secondary" id="labTimerReset">রিসেট</button></div><label>সময় (মিনিট)<input id="labTimerMinutes" type="number" min="1" max="120" value="25"></label><p class="lab-feedback" id="labTimerMessage" aria-live="polite">প্রস্তুত হলে শুরু চাপো।</p></article>
+      <article class="lab-card"><div class="lab-card-top"><span class="lab-icon">⚡</span><span class="lab-tag">REACTION TEST</span></div><h3>রিঅ্যাকশন চ্যালেঞ্জ</h3><p>সবুজ সংকেত এলে যত দ্রুত পারো চাপো।</p><button type="button" id="labReactionStart">চ্যালেঞ্জ শুরু</button><button type="button" id="labReactionPad" class="lab-reaction-pad" disabled>প্রস্তুত?</button><div class="lab-result" id="labReactionResult">তোমার প্রতিক্রিয়ার সময় দেখা যাবে এখানে।</div></article>
+      <article class="lab-card"><div class="lab-card-top"><span class="lab-icon">✧</span><span class="lab-tag">DAILY LAB</span></div><h3>আজকের ছোট চ্যালেঞ্জ</h3><p>নিজেকে নতুন কিছু শেখার ছোট লক্ষ্য দাও।</p><div class="lab-challenge" id="labChallenge">আজ নতুন একটি দক্ষতা সম্পর্কে ১০ মিনিট জানো।</div><button type="button" class="lab-secondary" id="labNewChallenge">নতুন চ্যালেঞ্জ</button></article>
+    </div>
+    <div class="lab-footer"><span>IMRAN LAB · EXPERIMENTAL PLAYGROUND</span><span>কিছু টুল সম্পূর্ণ অফলাইনে কাজ করে</span></div>
+  </section>
+\n  <section id="intelligence" class="panel advanced-panel" data-page="intelligence">
     <div class="section-heading"><div><span class="section-kicker">FINANCE INTELLIGENCE</span><h2>স্মার্ট আর্থিক নিয়ন্ত্রণ</h2><p>এক জায়গায় আর্থিক অবস্থা, দ্রুত হিসাব ও পরিকল্পনা।</p></div><span class="heading-icon">✧</span></div>
     <div class="advanced-metrics" id="advancedMetrics"></div>
     <div class="advanced-grid">
@@ -192,7 +205,7 @@
 
   <footer><strong>ইমরানের হিসাব ২০২৭</strong><span>তোমার তথ্য তোমার ডিভাইসেই থাকে · ব্যক্তিগত ব্যবহারের জন্য</span></footer>
 </main>
-<script src="app.js?v=finance-os-2-20261230"></script>
+<script src="app.js?v=imran-lab-20261230"></script>\n<script src="lab.js?v=imran-lab-20261230"></script>
 <script>if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));</script>
 </body>
 </html>
