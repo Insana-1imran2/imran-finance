@@ -31,6 +31,36 @@
           <button type="submit">হিসাব সংরক্ষণ</button>
         </form><p id="transactionMessage" class="message" aria-live="polite"></p>
       </section>
+
+      <section class="panel">
+        <h2>ধার ও পাওনা হিসাব</h2>
+        <div class="debt-summary">
+          <article><span>আমি ধার দিয়েছি (বাকি)</span><strong id="lentDue">৳০.০০</strong></article>
+          <article><span>আমি ধার নিয়েছি (বাকি)</span><strong id="borrowedDue">৳০.০০</strong></article>
+        </div>
+        <form id="loanForm" class="transaction-form">
+          <label>হিসাবের ধরন<select id="loanType"><option value="lent">আমি ধার দিয়েছি</option><option value="borrowed">আমি ধার নিয়েছি</option></select></label>
+          <label>ব্যক্তির নাম<input id="loanPerson" maxlength="80" required placeholder="নাম লিখো"></label>
+          <label>মোবাইল নম্বর (ঐচ্ছিক)<input id="loanPhone" type="tel" maxlength="20" placeholder="মোবাইল নম্বর"></label>
+          <label>টাকার পরিমাণ (৳)<input id="loanAmount" type="number" min="0.01" step="0.01" inputmode="decimal" required placeholder="যেমন: ১০০০"></label>
+          <label>ধার দেওয়ার/নেওয়ার তারিখ<input id="loanDate" type="date" required></label>
+          <label>ফেরতের তারিখ (ঐচ্ছিক)<input id="loanDueDate" type="date"></label>
+          <label class="wide">বিস্তারিত (ঐচ্ছিক)<input id="loanNote" maxlength="160" placeholder="প্রয়োজনীয় তথ্য"></label>
+          <button type="submit">ধারের হিসাব সংরক্ষণ</button>
+        </form>
+        <p id="loanMessage" class="message" aria-live="polite"></p>
+        <h3 class="subheading">টাকা ফেরত / পরিশোধ যোগ</h3>
+        <form id="repaymentForm" class="transaction-form">
+          <label class="wide">ধারের হিসাব<select id="repaymentLoan" required><option value="">হিসাব বেছে নাও</option></select></label>
+          <label>পরিশোধের পরিমাণ (৳)<input id="repaymentAmount" type="number" min="0.01" step="0.01" required placeholder="যেমন: ৪০০"></label>
+          <label>তারিখ<input id="repaymentDate" type="date" required></label>
+          <button type="submit">পরিশোধ সংরক্ষণ</button>
+        </form>
+        <p id="repaymentMessage" class="message" aria-live="polite"></p>
+        <div class="panel-heading"><h3 class="subheading">ধার ও পাওনার তালিকা</h3><span id="loanCount" class="muted">০টি হিসাব</span></div>
+        <div class="table-wrap"><table><thead><tr><th>নাম</th><th>ধরন</th><th>মূল টাকা</th><th>পরিশোধ</th><th>বাকি</th><th>তারিখ</th><th>মুছুন</th></tr></thead><tbody id="loanRows"></tbody></table></div>
+        <p id="loanEmpty" class="muted">এখনো কোনো ধার বা পাওনার হিসাব নেই।</p>
+      </section>
       <section class="panel"><div class="panel-heading"><h2>আগের হিসাবগুলো</h2><span id="recordCount" class="muted">০টি হিসাব</span></div>
         <div class="table-wrap"><table><thead><tr><th>তারিখ</th><th>বিস্তারিত</th><th>ধরন</th><th>টাকা</th><th>মুছুন</th></tr></thead><tbody id="transactionRows"></tbody></table></div>
         <p id="emptyState" class="muted">এখনো কোনো হিসাব যোগ করা হয়নি।</p>
