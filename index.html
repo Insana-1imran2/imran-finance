@@ -20,7 +20,7 @@
   </header>
 
   <nav class="quick-nav" aria-label="হিসাবের বিভাগ">
-    <a href="#dashboard">ওভারভিউ</a><a href="#add-entry">নতুন হিসাব</a><a href="#loans">ধার-পাওনা</a><a href="#reports">রিপোর্ট</a><a href="#savings">সঞ্চয়</a><a href="#receipts">রশীদ তৈরি</a>
+    <a href="#dashboard">ওভারভিউ</a><a href="#intelligence">স্মার্ট বিশ্লেষণ</a><a href="#add-entry">নতুন হিসাব</a><a href="#loans">ধার-পাওনা</a><a href="#reports">রিপোর্ট</a><a href="#savings">সঞ্চয়</a><a href="#receipts">রশীদ তৈরি</a>
   </nav>
 
   <section id="dashboard" class="dashboard" data-page="dashboard">
@@ -152,9 +152,23 @@
     </div>
   </section>
 
+
+  <section id="intelligence" class="panel advanced-panel" data-page="intelligence">
+    <div class="section-heading"><div><span class="section-kicker">FINANCE INTELLIGENCE</span><h2>স্মার্ট আর্থিক নিয়ন্ত্রণ</h2><p>এক জায়গায় আর্থিক অবস্থা, দ্রুত হিসাব ও পরিকল্পনা।</p></div><span class="heading-icon">✧</span></div>
+    <div class="advanced-metrics" id="advancedMetrics"></div>
+    <div class="advanced-grid">
+      <article class="advanced-card"><h3>স্মার্ট হিসাব এন্ট্রি</h3><p>যেমন: আজ ২০০ টাকা নাস্তার খরচ / আজ ৫০০ টাকা আয়</p><form id="smartEntryForm"><input id="smartEntryText" required maxlength="180" placeholder="বাংলায় হিসাব লিখো"><button>হিসাব বুঝে যোগ করো</button></form><p id="smartEntryMessage" class="message" aria-live="polite"></p></article>
+      <article class="advanced-card"><h3>আর্থিক স্বাস্থ্য বিশ্লেষণ</h3><div id="healthScore" class="health-score"></div><div id="healthDetails"></div></article>
+      <article class="advanced-card"><h3>সম্পদ ও দায়ের বিবরণী</h3><div id="balanceSheet"></div></article>
+      <article class="advanced-card"><h3>ভবিষ্যৎ পরিকল্পনা পরীক্ষক</h3><p>নতুন কোনো খরচ করলে সম্ভাব্য ব্যালেন্স কত হবে দেখো।</p><label>এককালীন সম্ভাব্য খরচ (৳)<input id="whatIfAmount" type="number" min="0" step=".01" value="0"></label><label>প্রতি মাসের সম্ভাব্য আয় (৳)<input id="whatIfIncome" type="number" min="0" step=".01" value="0"></label><label>প্রতি মাসের সম্ভাব্য ব্যয় (৳)<input id="whatIfExpense" type="number" min="0" step=".01" value="0"></label><label>কত মাস পরে<input id="whatIfMonths" type="number" min="1" max="120" value="6"></label><div id="whatIfResult" class="simulation-result"></div></article>
+      <article class="advanced-card advanced-wide"><h3>স্মার্ট খতিয়ান</h3><div class="ledger-controls"><input id="ledgerSearch" placeholder="বিবরণ বা টাকার পরিমাণ খুঁজো"><select id="ledgerType"><option value="all">সব লেনদেন</option><option value="income">শুধু আয়</option><option value="expense">শুধু ব্যয়</option></select><button id="ledgerExport" type="button" class="outline-btn">CSV ডাউনলোড</button></div><div class="table-wrap"><table><thead><tr><th>তারিখ</th><th>বিবরণ</th><th>ধরন</th><th>অ্যাকাউন্ট</th><th>পরিমাণ</th></tr></thead><tbody id="smartLedgerRows"></tbody></table></div><p id="smartLedgerEmpty" class="muted hidden">কোনো লেনদেন পাওয়া যায়নি।</p></article>
+      <article class="advanced-card advanced-wide"><h3>আর্থিক টাইমলাইন</h3><div id="financeTimeline"></div></article>
+    </div>
+  </section>
+
   <footer><strong>ইমরানের হিসাব ২০২৭</strong><span>তোমার তথ্য তোমার ডিভাইসেই থাকে · ব্যক্তিগত ব্যবহারের জন্য</span></footer>
 </main>
-<script src="app.js?v=receipt-studio-20261230"></script>
+<script src="app.js?v=finance-os-20261230"></script>
 <script>if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));</script>
 </body>
 </html>
