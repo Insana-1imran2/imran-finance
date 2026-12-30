@@ -181,3 +181,66 @@ $('ledgerSearch')?.addEventListener('input',renderSmartLedger);$('ledgerType')?.
 ['whatIfAmount','whatIfIncome','whatIfExpense','whatIfMonths'].forEach(id=>$(id)?.addEventListener('input',renderSimulation));
 $('ledgerExport')?.addEventListener('click',()=>{const rows=[['তারিখ','বিবরণ','ধরন','অ্যাকাউন্ট','পরিমাণ'],...records.map(r=>[r.date||'',r.note||'',r.type==='income'?'আয়':'ব্যয়',(extras.accounts.find(a=>a.id===(r.account||'cash'))||{}).name||'নগদ',r.amount])];const csv='\uFEFF'+rows.map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');const blob=new Blob([csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='imran-finance-ledger-'+today()+'.csv';a.click();URL.revokeObjectURL(url);});
 const financeOSObserver=setInterval(()=>{if($('advancedMetrics')){clearInterval(financeOSObserver);renderFinanceOS()}},100);
+
+
+/* FINANCE OS 2.0 — command center, live flow and delightful interactions */
+(function(){
+ const byId=id=>document.getElementById(id);
+ const bnNum=n=>{try{return new Intl.NumberFormat('bn-BD',{maximumFractionDigits:0}).format(n)}catch{return String(n)}};
+ const monthNames=['জানু','ফেব্রু','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টে','অক্টো','নভে','ডিসে'];
+ function updateLiveClock(){
+  const now=new Date();
+  const clock=byId('liveClock'),date=byId('welcomeDate'),todayEl=byId('todayLabel');
+  if(clock)clock.textContent=now.toLocaleTimeString('bn-BD',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+  const day=now.toLocaleDateString('bn-BD',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  if(date)date.textContent=day;
+  if(todayEl)todayEl.textContent=now.toLocaleDateString('bn-BD',{day:'numeric',month:'short'});
+ }
+ function renderMoneyFlow(){
+  const host=byId('moneyFlow');if(!host||typeof records==='undefined')return;
+  const now=new Date(),key=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0');
+  const current=records.filter(r=>(r.date||'').startsWith(key));
+  const income=current.filter(r=>r.type==='income').reduce((s,r)=>s+Number(r.amount||0),0);
+  const expense=current.filter(r=>r.type==='expense').reduce((s,r)=>s+Number(r.amount||0),0);
+  const max=Math.max(income,expense,1);
+  const flowMonth=byId('flowMonth');if(flowMonth)flowMonth.textContent=monthNames[now.getMonth()]+' '+bnNum(now.getFullYear());
+  host.replaceChildren();
+  [['আয়',income,'income'],['ব্যয়',expense,'expense']].forEach(([label,value,kind])=>{
+   const item=document.createElement('div');item.className='flow-item';
+   const top=document.createElement('div');top.className='flow-label';
+   const name=document.createElement('span');name.textContent=label;
+   const amount=document.createElement('strong');amount.textContent=money(value);
+   top.append(name,amount);
+   const track=document.createElement('div');track.className='flow-track';
+   const fill=document.createElement('span');fill.className='flow-fill '+kind;fill.style.width=(value/max*100)+'%';
+   track.append(fill);item.append(top,track);host.append(item);
+  });
+  const total=byId('totalTransactions');if(total)total.textContent=bnNum(records.length)+'টি';
+ }
+ let soundEnabled=false;
+ function tinySound(){
+  if(!soundEnabled)return;
+  try{const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return;const ctx=new Ctx(),osc=ctx.createOscillator(),gain=ctx.createGain();osc.type='sine';osc.frequency.value=660;gain.gain.setValueAtTime(.035,ctx.currentTime);gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.09);osc.connect(gain);gain.connect(ctx.destination);osc.start();osc.stop(ctx.currentTime+.1);osc.onended=()=>ctx.close()}catch{}
+ }
+ function tapFeedback(){
+  if(navigator.vibrate)navigator.vibrate(9);
+  tinySound();
+ }
+ document.querySelectorAll('[data-go]').forEach(button=>button.addEventListener('click',()=>{const target=button.getAttribute('data-go');if(target)location.hash=target;tapFeedback()}));
+ document.addEventListener('click',event=>{
+  if(event.target.closest('button,.quick-nav a,.file-label'))tapFeedback();
+ });
+ const sound=byId('soundToggle');
+ if(sound)sound.addEventListener('click',()=>{soundEnabled=!soundEnabled;sound.textContent='♫ সাউন্ড: '+(soundEnabled?'চালু':'বন্ধ');sound.setAttribute('aria-pressed',String(soundEnabled));if(soundEnabled)tinySound()});
+ const about=byId('aboutToggle'),aboutPanel=byId('aboutPanel');
+ if(about&&aboutPanel)about.addEventListener('click',()=>{aboutPanel.classList.toggle('hidden');about.textContent=aboutPanel.classList.contains('hidden')?'অ্যাপ পরিচিতি':'পরিচিতি বন্ধ'});
+ const update=byId('updateInfo');
+ if(update)update.addEventListener('click',()=>{const msg=byId('showcaseMessage');if(msg)msg.textContent='বর্তমান সংস্করণ: 2.0 · Finance OS. নতুন কমান্ড সেন্টার, লাইভ মানি ফ্লো, দ্রুত শর্টকাট ও উন্নত ভিজ্যুয়াল অভিজ্ঞতা যুক্ত হয়েছে।'});
+ let secretTaps=0,secretTimer;
+ const mark=document.querySelector('.brand-mark');
+ if(mark)mark.addEventListener('click',()=>{secretTaps++;clearTimeout(secretTimer);secretTimer=setTimeout(()=>secretTaps=0,1800);if(secretTaps>=7){secretTaps=0;const msg=byId('showcaseMessage');if(msg)msg.textContent='✦ নির্মাতার গোপন বার্তা: বড় কিছু তৈরি হয় ছোট ছোট চেষ্টা দিয়ে। — Imran';}});
+ updateLiveClock();setInterval(updateLiveClock,1000);
+ renderMoneyFlow();
+ if(typeof renderFinanceOS==='function')renderFinanceOS();
+ window.addEventListener('focus',()=>{updateLiveClock();renderMoneyFlow()});
+})();
