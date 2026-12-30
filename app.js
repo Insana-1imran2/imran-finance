@@ -1,77 +1,29 @@
 const $=id=>document.getElementById(id);
-const KEY='imran-finance-local-v1', LOAN_KEY='imran-finance-loans-v1';
-let records=[], loans=[];
-const money=n=>'৳'+new Intl.NumberFormat('bn-BD',{minimumFractionDigits:2,maximumFractionDigits:2}).format(n);
+const KEY='imran-finance-local-v1',LOAN_KEY='imran-finance-loans-v1',GOAL_KEY='imran-finance-goals-v1';
+let records=[],loans=[],goals=[];
+const money=n=>'৳'+new Intl.NumberFormat('bn-BD',{minimumFractionDigits:2,maximumFractionDigits:2}).format(Number(n)||0);
+const bn=n=>new Intl.NumberFormat('bn-BD').format(n);
 const today=()=>{const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)};
-function load(){
- try{const value=JSON.parse(localStorage.getItem(KEY)||'[]');records=Array.isArray(value)?value:[]}catch{records=[]}
- try{const value=JSON.parse(localStorage.getItem(LOAN_KEY)||'[]');loans=Array.isArray(value)?value:[]}catch{loans=[]}
- render();renderLoans();
-}
-function save(){localStorage.setItem(KEY,JSON.stringify(records));render()}
-function saveLoans(){localStorage.setItem(LOAN_KEY,JSON.stringify(loans));renderLoans()}
-$('date').value=today();$('loanDate').value=today();$('repaymentDate').value=today();
-$('transactionForm').addEventListener('submit',e=>{
- e.preventDefault();const amount=Number($('amount').value);
- if(!Number.isFinite(amount)||amount<=0){$('transactionMessage').textContent='সঠিক টাকার পরিমাণ লিখো।';return}
- records.unshift({id:Date.now().toString(36)+Math.random().toString(36).slice(2),type:$('type').value,amount,date:$('date').value,note:$('note').value.trim()});
- try{save();$('transactionForm').reset();$('date').value=today();$('transactionMessage').textContent='হিসাব সংরক্ষণ হয়েছে।'}
- catch(err){$('transactionMessage').textContent='ডিভাইসে জায়গা না থাকায় সংরক্ষণ করা যায়নি।'}
-});
-$('loanForm').addEventListener('submit',e=>{
- e.preventDefault();const amount=Number($('loanAmount').value);
- if(!Number.isFinite(amount)||amount<=0){$('loanMessage').textContent='সঠিক টাকার পরিমাণ লিখো।';return}
- loans.unshift({id:Date.now().toString(36)+Math.random().toString(36).slice(2),type:$('loanType').value,person:$('loanPerson').value.trim(),phone:$('loanPhone').value.trim(),amount,paid:0,date:$('loanDate').value,dueDate:$('loanDueDate').value,note:$('loanNote').value.trim()});
- try{saveLoans();$('loanForm').reset();$('loanDate').value=today();$('loanMessage').textContent='ধারের হিসাব সংরক্ষণ হয়েছে।'}
- catch(err){$('loanMessage').textContent='সংরক্ষণ করা যায়নি। আবার চেষ্টা করো।'}
-});
-$('repaymentForm').addEventListener('submit',e=>{
- e.preventDefault();const loan=loans.find(x=>x.id===$('repaymentLoan').value),amount=Number($('repaymentAmount').value);
- if(!loan){$('repaymentMessage').textContent='একটি হিসাব বেছে নাও।';return}
- const due=Number(loan.amount)-Number(loan.paid||0);
- if(!Number.isFinite(amount)||amount<=0||amount>due){$('repaymentMessage').textContent='পরিশোধের পরিমাণ বাকি টাকার চেয়ে বেশি হতে পারবে না।';return}
- loan.paid=Number(loan.paid||0)+amount;
- loan.payments=Array.isArray(loan.payments)?loan.payments:[];loan.payments.push({amount,date:$('repaymentDate').value});
- try{saveLoans();$('repaymentForm').reset();$('repaymentDate').value=today();$('repaymentMessage').textContent='পরিশোধ সংরক্ষণ হয়েছে।'}
- catch(err){$('repaymentMessage').textContent='সংরক্ষণ করা যায়নি।'}
-});
-function render(){
- const income=records.filter(x=>x.type==='income').reduce((s,x)=>s+Number(x.amount||0),0);
- const expense=records.filter(x=>x.type==='expense').reduce((s,x)=>s+Number(x.amount||0),0);
- $('incomeTotal').textContent=money(income);$('expenseTotal').textContent=money(expense);$('balanceTotal').textContent=money(income-expense);
- $('recordCount').textContent=new Intl.NumberFormat('bn-BD').format(records.length)+'টি হিসাব';
- $('emptyState').classList.toggle('hidden',records.length>0);$('transactionRows').replaceChildren();
- for(const x of records){
-  const tr=document.createElement('tr'),vals=[x.date||'',x.note||'—',x.type==='income'?'আয়':'ব্যয়',money(Number(x.amount||0))];
-  vals.forEach((v,i)=>{const td=document.createElement('td');td.textContent=v;if(i===2)td.className=x.type;tr.append(td)});
-  const td=document.createElement('td'),b=document.createElement('button');b.className='delete-btn';b.textContent='মুছুন';
-  b.addEventListener('click',()=>{if(confirm('এই হিসাবটি মুছে ফেলবে?')){records=records.filter(r=>r.id!==x.id);save()}});
-  td.append(b);tr.append(td);$('transactionRows').append(tr);
- }
-}
-function renderLoans(){
- const lent=loans.filter(x=>x.type==='lent').reduce((s,x)=>s+Math.max(0,Number(x.amount)-Number(x.paid||0)),0);
- const borrowed=loans.filter(x=>x.type==='borrowed').reduce((s,x)=>s+Math.max(0,Number(x.amount)-Number(x.paid||0)),0);
- $('lentDue').textContent=money(lent);$('borrowedDue').textContent=money(borrowed);
- $('loanCount').textContent=new Intl.NumberFormat('bn-BD').format(loans.length)+'টি হিসাব';
- $('loanEmpty').classList.toggle('hidden',loans.length>0);$('loanRows').replaceChildren();
- const select=$('repaymentLoan'),selected=select.value;select.replaceChildren();
- const placeholder=document.createElement('option');placeholder.value='';placeholder.textContent='হিসাব বেছে নাও';select.append(placeholder);
- for(const x of loans){
-  const due=Number(x.amount)-Number(x.paid||0),opt=document.createElement('option');opt.value=x.id;
-  opt.textContent=x.person+' — '+(x.type==='lent'?'ধার দিয়েছ':'ধার নিয়েছ')+' — বাকি '+money(due);
-  if(due<=0)opt.disabled=true;select.append(opt);
-  const tr=document.createElement('tr');
-  [x.person,x.type==='lent'?'আমি দিয়েছি':'আমি নিয়েছি',money(Number(x.amount)),money(Number(x.paid||0)),money(due),x.date||''].forEach((v,i)=>{const td=document.createElement('td');td.textContent=v;if(i===4)td.className=due>0?'expense':'income';tr.append(td)});
-  const td=document.createElement('td'),b=document.createElement('button');b.className='delete-btn';b.textContent='মুছুন';
-  b.addEventListener('click',()=>{if(confirm('এই ধার হিসাব ও এর পরিশোধের তথ্য মুছে ফেলবে?')){loans=loans.filter(r=>r.id!==x.id);saveLoans()}});
-  td.append(b);tr.append(td);$('loanRows').append(tr);
- }
- if(loans.some(x=>x.id===selected&&Number(x.amount)>Number(x.paid||0)))select.value=selected;
-}
-window.addEventListener('online',()=>{$('offlineNote').textContent='ইন্টারনেট সংযুক্ত আছে। হিসাব এই ডিভাইসেই সংরক্ষিত হচ্ছে।'});
-window.addEventListener('offline',()=>{$('offlineNote').textContent='অফলাইন মোড: হিসাব এই ডিভাইসেই সংরক্ষিত হচ্ছে।'});
-let installPrompt;
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('installBtn').classList.remove('hidden')});
-$('installBtn').addEventListener('click',async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$('installBtn').classList.add('hidden')});
+const makeId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2);
+function read(key){try{const v=JSON.parse(localStorage.getItem(key)||'[]');return Array.isArray(v)?v:[]}catch{return []}}
+function load(){records=read(KEY);loans=read(LOAN_KEY);goals=read(GOAL_KEY);render();renderLoans();renderGoals();renderReminders();renderMonthly()}
+function save(){localStorage.setItem(KEY,JSON.stringify(records));render();renderMonthly()}
+function saveLoans(){localStorage.setItem(LOAN_KEY,JSON.stringify(loans));renderLoans();renderReminders();renderMonthly()}
+function saveGoals(){localStorage.setItem(GOAL_KEY,JSON.stringify(goals));renderGoals()}
+$('date').value=today();$('loanDate').value=today();$('repaymentDate').value=today();$('reportMonth').value=today().slice(0,7);
+$('transactionForm').addEventListener('submit',e=>{e.preventDefault();const amount=Number($('amount').value);if(!Number.isFinite(amount)||amount<=0){$('transactionMessage').textContent='সঠিক টাকার পরিমাণ লিখো।';return}records.unshift({id:makeId(),type:$('type').value,amount,date:$('date').value,note:$('note').value.trim()});try{save();$('transactionForm').reset();$('date').value=today();$('transactionMessage').textContent='হিসাব সংরক্ষণ হয়েছে।'}catch{$('transactionMessage').textContent='সংরক্ষণ করা যায়নি।'}});
+$('loanForm').addEventListener('submit',e=>{e.preventDefault();const amount=Number($('loanAmount').value);if(!Number.isFinite(amount)||amount<=0)return;$('loanMessage').textContent='';loans.unshift({id:makeId(),type:$('loanType').value,person:$('loanPerson').value.trim(),phone:$('loanPhone').value.trim(),amount,paid:0,date:$('loanDate').value,dueDate:$('loanDueDate').value,note:$('loanNote').value.trim()});try{saveLoans();$('loanForm').reset();$('loanDate').value=today();$('loanMessage').textContent='ধারের হিসাব সংরক্ষণ হয়েছে।'}catch{$('loanMessage').textContent='সংরক্ষণ করা যায়নি।'}});
+$('repaymentForm').addEventListener('submit',e=>{e.preventDefault();const loan=loans.find(x=>x.id===$('repaymentLoan').value),amount=Number($('repaymentAmount').value);if(!loan){$('repaymentMessage').textContent='একটি হিসাব বেছে নাও।';return}const due=Number(loan.amount)-Number(loan.paid||0);if(!Number.isFinite(amount)||amount<=0||amount>due){$('repaymentMessage').textContent='পরিশোধের পরিমাণ বাকি টাকার চেয়ে বেশি হতে পারবে না।';return}loan.paid=Number(loan.paid||0)+amount;loan.payments=Array.isArray(loan.payments)?loan.payments:[];loan.payments.push({amount,date:$('repaymentDate').value});try{saveLoans();$('repaymentForm').reset();$('repaymentDate').value=today();$('repaymentMessage').textContent='পরিশোধ সংরক্ষণ হয়েছে।'}catch{$('repaymentMessage').textContent='সংরক্ষণ করা যায়নি।'}});
+function render(){const income=records.filter(x=>x.type==='income').reduce((s,x)=>s+Number(x.amount||0),0),expense=records.filter(x=>x.type==='expense').reduce((s,x)=>s+Number(x.amount||0),0);$('incomeTotal').textContent=money(income);$('expenseTotal').textContent=money(expense);$('balanceTotal').textContent=money(income-expense);$('recordCount').textContent=bn(records.length)+'টি হিসাব';$('emptyState').classList.toggle('hidden',records.length>0);$('transactionRows').replaceChildren();for(const x of records){const tr=document.createElement('tr');[x.date||'',x.note||'—',x.type==='income'?'আয়':'ব্যয়',money(x.amount)].forEach((v,i)=>{const td=document.createElement('td');td.textContent=v;if(i===2)td.className=x.type;tr.append(td)});const td=document.createElement('td'),b=document.createElement('button');b.className='delete-btn';b.textContent='মুছুন';b.onclick=()=>{if(confirm('এই হিসাবটি মুছে ফেলবে?')){records=records.filter(r=>r.id!==x.id);save()}};td.append(b);tr.append(td);$('transactionRows').append(tr)}}
+function renderLoans(){const lent=loans.filter(x=>x.type==='lent').reduce((s,x)=>s+Math.max(0,Number(x.amount)-Number(x.paid||0)),0),borrowed=loans.filter(x=>x.type==='borrowed').reduce((s,x)=>s+Math.max(0,Number(x.amount)-Number(x.paid||0)),0);$('lentDue').textContent=money(lent);$('borrowedDue').textContent=money(borrowed);$('loanCount').textContent=bn(loans.length)+'টি হিসাব';$('loanEmpty').classList.toggle('hidden',loans.length>0);$('loanRows').replaceChildren();const select=$('repaymentLoan'),selected=select.value;select.replaceChildren();const ph=document.createElement('option');ph.value='';ph.textContent='হিসাব বেছে নাও';select.append(ph);for(const x of loans){const due=Number(x.amount)-Number(x.paid||0),opt=document.createElement('option');opt.value=x.id;opt.textContent=x.person+' — '+(x.type==='lent'?'ধার দিয়েছ':'ধার নিয়েছ')+' — বাকি '+money(due);if(due<=0)opt.disabled=true;select.append(opt);const tr=document.createElement('tr');[x.person,x.type==='lent'?'আমি দিয়েছি':'আমি নিয়েছি',money(x.amount),money(x.paid),money(due),x.date||''].forEach((v,i)=>{const td=document.createElement('td');td.textContent=v;if(i===4)td.className=due>0?'expense':'income';tr.append(td)});const td=document.createElement('td'),b=document.createElement('button');b.className='delete-btn';b.textContent='মুছুন';b.onclick=()=>{if(confirm('এই ধার হিসাব ও এর পরিশোধের তথ্য মুছে ফেলবে?')){loans=loans.filter(r=>r.id!==x.id);saveLoans()}};td.append(b);tr.append(td);$('loanRows').append(tr)}if(loans.some(x=>x.id===selected&&Number(x.amount)>Number(x.paid||0)))select.value=selected}
+$('goalForm').addEventListener('submit',e=>{e.preventDefault();const target=Number($('goalTarget').value),saved=Number($('goalSaved').value);if(!target||target<0||saved<0)return;goals.unshift({id:makeId(),name:$('goalName').value.trim(),target,saved});saveGoals();$('goalForm').reset();$('goalSaved').value='0'});
+function renderGoals(){$('goalEmpty').classList.toggle('hidden',goals.length>0);$('goalsList').replaceChildren();for(const g of goals){const wrap=document.createElement('article');wrap.className='goal-card';const head=document.createElement('div');head.className='panel-heading';const name=document.createElement('strong');name.textContent=g.name;const nums=document.createElement('span');nums.textContent=money(g.saved)+' / '+money(g.target);head.append(name,nums);const bar=document.createElement('div');bar.className='progress';const fill=document.createElement('span');fill.style.width=Math.min(100,Math.max(0,Number(g.saved)/Number(g.target)*100))+'%';bar.append(fill);const pct=document.createElement('p');pct.className='muted';pct.textContent=bn(Math.round(Number(g.saved)/Number(g.target)*100))+'% সম্পন্ন · বাকি '+money(Math.max(0,g.target-g.saved));const actions=document.createElement('div');actions.className='goal-actions';const input=document.createElement('input');input.type='number';input.min='0';input.step='0.01';input.placeholder='নতুন মোট জমা';input.setAttribute('aria-label',g.name+'-এর মোট জমা');const update=document.createElement('button');update.textContent='জমা হালনাগাদ';update.onclick=()=>{const v=Number(input.value);if(input.value===''||!Number.isFinite(v)||v<0){alert('সঠিক জমার পরিমাণ লিখো।');return}g.saved=v;saveGoals()};const del=document.createElement('button');del.className='delete-btn';del.textContent='লক্ষ্য মুছুন';del.onclick=()=>{if(confirm('এই সঞ্চয়ের লক্ষ্য মুছে ফেলবে?')){goals=goals.filter(x=>x.id!==g.id);saveGoals()}};actions.append(input,update,del);wrap.append(head,bar,pct,actions);$('goalsList').append(wrap)}}
+function renderReminders(){const list=$('reminderList');list.replaceChildren();const active=loans.filter(x=>x.dueDate&&Number(x.amount)>Number(x.paid||0)).sort((a,b)=>a.dueDate.localeCompare(b.dueDate));$('reminderEmpty').classList.toggle('hidden',active.length>0);for(const x of active){const row=document.createElement('article');row.className='reminder-card';const overdue=x.dueDate<today();const title=document.createElement('strong');title.textContent=x.person+' · '+(x.type==='lent'?'পাওনা':'দেনা');const detail=document.createElement('span');detail.textContent='তারিখ: '+x.dueDate+' · বাকি: '+money(x.amount-x.paid);const status=document.createElement('b');status.className=overdue?'expense':'income';status.textContent=overdue?'তারিখ পার হয়েছে':'নির্ধারিত তারিখ';row.append(title,detail,status);list.append(row)}}
+function renderMonthly(){const month=$('reportMonth').value||today().slice(0,7),items=records.filter(x=>(x.date||'').startsWith(month)),income=items.filter(x=>x.type==='income').reduce((s,x)=>s+Number(x.amount||0),0),expense=items.filter(x=>x.type==='expense').reduce((s,x)=>s+Number(x.amount||0),0),html=[['এই মাসের আয়',money(income)],['এই মাসের ব্যয়',money(expense)],['আয়-ব্যয়ের পার্থক্য',money(income-expense)],['হিসাবের সংখ্যা',bn(items.length)+'টি']];$('monthlyReport').replaceChildren();for(const [k,v] of html){const card=document.createElement('article');card.className='report-stat';const label=document.createElement('span');label.textContent=k;const val=document.createElement('strong');val.textContent=v;card.append(label,val);$('monthlyReport').append(card)}}
+$('reportMonth').addEventListener('change',renderMonthly);
+$('backupBtn').addEventListener('click',()=>{const data={app:'amar-hishab',version:1,exportedAt:new Date().toISOString(),records,loans,goals};const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='amar-hishab-backup-'+today()+'.json';a.click();URL.revokeObjectURL(url);$('backupMessage').textContent='ব্যাকআপ ফাইল তৈরি হয়েছে।'});
+$('restoreFile').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;try{const data=JSON.parse(await file.text());if(data.app!=='amar-hishab'||!Array.isArray(data.records)||!Array.isArray(data.loans)||!Array.isArray(data.goals))throw Error('invalid');if(!confirm('বর্তমান হিসাবগুলো ব্যাকআপের তথ্য দিয়ে প্রতিস্থাপন হবে। আগে বর্তমান তথ্যের ব্যাকআপ রাখো। চালিয়ে যাবে?'))return;localStorage.setItem(KEY,JSON.stringify(data.records));localStorage.setItem(LOAN_KEY,JSON.stringify(data.loans));localStorage.setItem(GOAL_KEY,JSON.stringify(data.goals));load();$('backupMessage').textContent='ব্যাকআপের তথ্য ফিরিয়ে আনা হয়েছে।'}catch{$('backupMessage').textContent='ফাইলটি সঠিক ব্যাকআপ নয় বা পড়া যায়নি।'}finally{e.target.value=''}});
+$('printReportBtn').addEventListener('click',()=>{const month=$('reportMonth').value||today().slice(0,7),items=records.filter(x=>(x.date||'').startsWith(month)),inc=items.filter(x=>x.type==='income').reduce((s,x)=>s+Number(x.amount||0),0),exp=items.filter(x=>x.type==='expense').reduce((s,x)=>s+Number(x.amount||0),0);const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));const win=window.open('','_blank');if(!win){alert('প্রতিবেদন খুলতে পপ-আপ অনুমতি দাও।');return}const rows=items.map(x=>'<tr><td>'+esc(x.date)+'</td><td>'+esc(x.note||'—')+'</td><td>'+esc(x.type==='income'?'আয়':'ব্যয়')+'</td><td>'+esc(money(x.amount))+'</td></tr>').join('');win.document.write('<!doctype html><html lang="bn"><meta charset="utf-8"><title>মাসিক প্রতিবেদন</title><style>body{font-family:Arial,sans-serif;padding:28px;color:#172033}h1{font-size:24px}table{border-collapse:collapse;width:100%;margin-top:20px}td,th{border:1px solid #bbb;padding:8px;text-align:left}.stats{line-height:2}</style><h1>আমার হিসাব ২০২৭ — মাসিক প্রতিবেদন</h1><p>মাস: '+esc(month)+'</p><div class="stats">মোট আয়: '+esc(money(inc))+'<br>মোট ব্যয়: '+esc(money(exp))+'<br>পার্থক্য: '+esc(money(inc-exp))+'</div><table><thead><tr><th>তারিখ</th><th>বিস্তারিত</th><th>ধরন</th><th>টাকা</th></tr></thead><tbody>'+rows+'</tbody></table><script>window.onload=()=>window.print()<\/script></html>');win.document.close()});
+window.addEventListener('online',()=>$('offlineNote').textContent='ইন্টারনেট সংযুক্ত আছে। হিসাব এই ডিভাইসেই সংরক্ষিত হচ্ছে।');window.addEventListener('offline',()=>$('offlineNote').textContent='অফলাইন মোড: হিসাব এই ডিভাইসেই সংরক্ষিত হচ্ছে।');
+let installPrompt;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('installBtn').classList.remove('hidden')});$('installBtn').addEventListener('click',async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$('installBtn').classList.add('hidden')});
 load();
