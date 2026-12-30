@@ -1,76 +1,28 @@
 <!doctype html>
 <html lang="bn">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#101827">
-  <meta name="description" content="ব্যক্তিগত আয়, ব্যয় ও সঞ্চয়ের হিসাব">
-  <title>আমার হিসাব ২০২৭</title>
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827"><meta name="description" content="ব্যক্তিগত আয়, ব্যয় ও সঞ্চয়ের হিসাব">
+  <title>আমার হিসাব ২০২৭</title><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css">
 </head>
-<body>
-  <main class="shell">
-    <section id="dashboard" class="dashboard">
-      <header class="topbar">
-        <div><p class="eyebrow">ব্যক্তিগত হিসাব</p><h1>আমার হিসাব <span>২০২৭</span></h1></div>
-        <button id="installBtn" class="secondary hidden" type="button">অ্যাপ হিসেবে যোগ</button>
-      </header>
-      <p class="offline-note" id="offlineNote">তথ্য এই ডিভাইসের ব্রাউজারে সংরক্ষিত হবে।</p>
-      <div class="summary-grid">
-        <article class="summary"><span>মোট আয়</span><strong id="incomeTotal">৳০.০০</strong></article>
-        <article class="summary"><span>মোট ব্যয়</span><strong id="expenseTotal">৳০.০০</strong></article>
-        <article class="summary balance"><span>বর্তমান জমা</span><strong id="balanceTotal">৳০.০০</strong></article>
-      </div>
-      <section class="panel"><h2>নতুন হিসাব যোগ করো</h2>
-        <form id="transactionForm" class="transaction-form">
-          <label>হিসাবের ধরন<select id="type"><option value="income">আয়</option><option value="expense">ব্যয়</option></select></label>
-          <label>টাকার পরিমাণ (৳)<input id="amount" type="number" min="0.01" step="0.01" inputmode="decimal" required placeholder="যেমন: ১০০"></label>
-          <label>তারিখ<input id="date" type="date" required></label>
-          <label class="wide">বিস্তারিত (ঐচ্ছিক)<input id="note" maxlength="160" placeholder="কী কারণে আয় বা ব্যয় হয়েছে"></label>
-          <button type="submit">হিসাব সংরক্ষণ</button>
-        </form><p id="transactionMessage" class="message" aria-live="polite"></p>
-      </section>
-
-      <section class="panel">
-        <h2>ধার ও পাওনা হিসাব</h2>
-        <div class="debt-summary">
-          <article><span>আমি ধার দিয়েছি (বাকি)</span><strong id="lentDue">৳০.০০</strong></article>
-          <article><span>আমি ধার নিয়েছি (বাকি)</span><strong id="borrowedDue">৳০.০০</strong></article>
-        </div>
-        <form id="loanForm" class="transaction-form">
-          <label>হিসাবের ধরন<select id="loanType"><option value="lent">আমি ধার দিয়েছি</option><option value="borrowed">আমি ধার নিয়েছি</option></select></label>
-          <label>ব্যক্তির নাম<input id="loanPerson" maxlength="80" required placeholder="নাম লিখো"></label>
-          <label>মোবাইল নম্বর (ঐচ্ছিক)<input id="loanPhone" type="tel" maxlength="20" placeholder="মোবাইল নম্বর"></label>
-          <label>টাকার পরিমাণ (৳)<input id="loanAmount" type="number" min="0.01" step="0.01" inputmode="decimal" required placeholder="যেমন: ১০০০"></label>
-          <label>ধার দেওয়ার/নেওয়ার তারিখ<input id="loanDate" type="date" required></label>
-          <label>ফেরতের তারিখ (ঐচ্ছিক)<input id="loanDueDate" type="date"></label>
-          <label class="wide">বিস্তারিত (ঐচ্ছিক)<input id="loanNote" maxlength="160" placeholder="প্রয়োজনীয় তথ্য"></label>
-          <button type="submit">ধারের হিসাব সংরক্ষণ</button>
-        </form>
-        <p id="loanMessage" class="message" aria-live="polite"></p>
-        <h3 class="subheading">টাকা ফেরত / পরিশোধ যোগ</h3>
-        <form id="repaymentForm" class="transaction-form">
-          <label class="wide">ধারের হিসাব<select id="repaymentLoan" required><option value="">হিসাব বেছে নাও</option></select></label>
-          <label>পরিশোধের পরিমাণ (৳)<input id="repaymentAmount" type="number" min="0.01" step="0.01" required placeholder="যেমন: ৪০০"></label>
-          <label>তারিখ<input id="repaymentDate" type="date" required></label>
-          <button type="submit">পরিশোধ সংরক্ষণ</button>
-        </form>
-        <p id="repaymentMessage" class="message" aria-live="polite"></p>
-        <div class="panel-heading"><h3 class="subheading">ধার ও পাওনার তালিকা</h3><span id="loanCount" class="muted">০টি হিসাব</span></div>
-        <div class="table-wrap"><table><thead><tr><th>নাম</th><th>ধরন</th><th>মূল টাকা</th><th>পরিশোধ</th><th>বাকি</th><th>তারিখ</th><th>মুছুন</th></tr></thead><tbody id="loanRows"></tbody></table></div>
-        <p id="loanEmpty" class="muted">এখনো কোনো ধার বা পাওনার হিসাব নেই।</p>
-      </section>
-      <section class="panel"><div class="panel-heading"><h2>আগের হিসাবগুলো</h2><span id="recordCount" class="muted">০টি হিসাব</span></div>
-        <div class="table-wrap"><table><thead><tr><th>তারিখ</th><th>বিস্তারিত</th><th>ধরন</th><th>টাকা</th><th>মুছুন</th></tr></thead><tbody id="transactionRows"></tbody></table></div>
-        <p id="emptyState" class="muted">এখনো কোনো হিসাব যোগ করা হয়নি।</p>
-      </section>
-      <footer>ব্যক্তিগত হিসাব · তথ্য শুধু এই ডিভাইসে থাকবে</footer>
-    </section>
-  </main>
-  <script src="app.js"></script>
-  <script>
-    if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(()=>{}));
-  </script>
-</body>
-</html>
+<body><main class="shell"><section id="dashboard" class="dashboard">
+<header class="topbar"><div><p class="eyebrow">ব্যক্তিগত হিসাব</p><h1>আমার হিসাব <span>২০২৭</span></h1></div><button id="installBtn" class="secondary hidden" type="button">অ্যাপ হিসেবে যোগ</button></header>
+<p class="offline-note" id="offlineNote">তথ্য এই ডিভাইসের ব্রাউজারে সংরক্ষিত হবে।</p>
+<div class="summary-grid"><article class="summary"><span>মোট আয়</span><strong id="incomeTotal">৳০.০০</strong></article><article class="summary"><span>মোট ব্যয়</span><strong id="expenseTotal">৳০.০০</strong></article><article class="summary balance"><span>বর্তমান জমা</span><strong id="balanceTotal">৳০.০০</strong></article></div>
+<section class="panel"><h2>নতুন হিসাব যোগ করো</h2><form id="transactionForm" class="transaction-form">
+<label>হিসাবের ধরন<select id="type"><option value="income">আয়</option><option value="expense">ব্যয়</option></select></label>
+<label>টাকার পরিমাণ (৳)<input id="amount" type="number" min="0.01" step="0.01" inputmode="decimal" required placeholder="যেমন: ১০০"></label>
+<label>তারিখ<input id="date" type="date" required></label>
+<label class="wide">বিস্তারিত (ঐচ্ছিক)<input id="note" maxlength="160" placeholder="কী কারণে আয় বা ব্যয় হয়েছে"></label><button type="submit">হিসাব সংরক্ষণ</button></form><p id="transactionMessage" class="message" aria-live="polite"></p></section>
+<section class="panel"><h2>মাসিক প্রতিবেদন</h2><div class="report-controls"><label>মাস বেছে নাও<input id="reportMonth" type="month"></label><button id="printReportBtn" type="button">প্রতিবেদন PDF / প্রিন্ট</button></div><div id="monthlyReport" class="report-grid"></div></section>
+<section class="panel"><h2>সঞ্চয়ের লক্ষ্য</h2><form id="goalForm" class="transaction-form">
+<label>লক্ষ্যের নাম<input id="goalName" maxlength="70" required placeholder="যেমন: বই কেনা"></label><label>লক্ষ্যমাত্রা (৳)<input id="goalTarget" type="number" min="1" step="0.01" required></label>
+<label>এখন পর্যন্ত জমা (৳)<input id="goalSaved" type="number" min="0" step="0.01" value="0" required></label><button type="submit">লক্ষ্য যোগ করো</button></form><div id="goalsList" class="goals-list"></div><p id="goalEmpty" class="muted">এখনো কোনো সঞ্চয়ের লক্ষ্য যোগ করা হয়নি।</p></section>
+<section class="panel"><h2>ফেরতের তারিখের স্মরণিকা</h2><p class="muted">ধার ও পাওনার ফেরতের তারিখ অনুযায়ী এখানে বাকি হিসাব দেখাবে।</p><div id="reminderList" class="reminder-list"></div><p id="reminderEmpty" class="muted">এখন কোনো ফেরতের তারিখ দেওয়া নেই।</p></section>
+<section class="panel"><h2>তথ্য ব্যাকআপ ও পুনরুদ্ধার</h2><p class="muted">ফোন বদলানো বা ব্রাউজারের তথ্য মুছে যাওয়ার আগে ব্যাকআপ রাখো। ব্যাকআপ ফাইলে আয়-ব্যয়, ধার-পাওনা ও সঞ্চয়ের লক্ষ্য থাকবে।</p><div class="backup-actions"><button id="backupBtn" type="button">ব্যাকআপ ডাউনলোড</button><label class="file-label">ব্যাকআপ থেকে ফিরিয়ে আনো<input id="restoreFile" type="file" accept="application/json,.json"></label></div><p id="backupMessage" class="message" aria-live="polite"></p></section>
+<section class="panel"><h2>ধার ও পাওনা হিসাব</h2><div class="debt-summary"><article><span>আমি ধার দিয়েছি (বাকি)</span><strong id="lentDue">৳০.০০</strong></article><article><span>আমি ধার নিয়েছি (বাকি)</span><strong id="borrowedDue">৳০.০০</strong></article></div>
+<form id="loanForm" class="transaction-form"><label>হিসাবের ধরন<select id="loanType"><option value="lent">আমি ধার দিয়েছি</option><option value="borrowed">আমি ধার নিয়েছি</option></select></label><label>ব্যক্তির নাম<input id="loanPerson" maxlength="80" required placeholder="নাম লিখো"></label><label>মোবাইল নম্বর (ঐচ্ছিক)<input id="loanPhone" type="tel" maxlength="20" placeholder="মোবাইল নম্বর"></label><label>টাকার পরিমাণ (৳)<input id="loanAmount" type="number" min="0.01" step="0.01" required></label><label>ধার দেওয়ার/নেওয়ার তারিখ<input id="loanDate" type="date" required></label><label>ফেরতের তারিখ (ঐচ্ছিক)<input id="loanDueDate" type="date"></label><label class="wide">বিস্তারিত (ঐচ্ছিক)<input id="loanNote" maxlength="160" placeholder="প্রয়োজনীয় তথ্য"></label><button type="submit">ধারের হিসাব সংরক্ষণ</button></form><p id="loanMessage" class="message" aria-live="polite"></p>
+<h3 class="subheading">টাকা ফেরত / পরিশোধ যোগ</h3><form id="repaymentForm" class="transaction-form"><label class="wide">ধারের হিসাব<select id="repaymentLoan" required><option value="">হিসাব বেছে নাও</option></select></label><label>পরিশোধের পরিমাণ (৳)<input id="repaymentAmount" type="number" min="0.01" step="0.01" required></label><label>তারিখ<input id="repaymentDate" type="date" required></label><button type="submit">পরিশোধ সংরক্ষণ</button></form><p id="repaymentMessage" class="message" aria-live="polite"></p>
+<div class="panel-heading"><h3 class="subheading">ধার ও পাওনার তালিকা</h3><span id="loanCount" class="muted">০টি হিসাব</span></div><div class="table-wrap"><table><thead><tr><th>নাম</th><th>ধরন</th><th>মূল টাকা</th><th>পরিশোধ</th><th>বাকি</th><th>তারিখ</th><th>মুছুন</th></tr></thead><tbody id="loanRows"></tbody></table></div><p id="loanEmpty" class="muted">এখনো কোনো ধার বা পাওনার হিসাব নেই।</p></section>
+<section class="panel"><div class="panel-heading"><h2>আগের হিসাবগুলো</h2><span id="recordCount" class="muted">০টি হিসাব</span></div><div class="table-wrap"><table><thead><tr><th>তারিখ</th><th>বিস্তারিত</th><th>ধরন</th><th>টাকা</th><th>মুছুন</th></tr></thead><tbody id="transactionRows"></tbody></table></div><p id="emptyState" class="muted">এখনো কোনো হিসাব যোগ করা হয়নি।</p></section>
+<footer>ব্যক্তিগত হিসাব · তথ্য শুধু এই ডিভাইসে থাকবে</footer></section></main><script src="app.js"></script><script>if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));</script></body></html>
