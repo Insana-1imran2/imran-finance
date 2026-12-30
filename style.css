@@ -70,3 +70,18 @@ th{background:rgba(238,245,244,.85)}
 footer{opacity:.9}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 @media(max-width:650px){.topbar{border-radius:22px}.panel{border-radius:18px}.summary{border-radius:16px}.balance-card{border-radius:21px!important}}
+
+
+/* Smooth interaction and reveal motion */
+html{scroll-behavior:smooth;scroll-padding-top:18px}
+button,.quick-nav a,.file-label,.summary,.panel,.report-stat,.goal-card,.reminder-card{transition:transform .24s cubic-bezier(.2,.75,.25,1),box-shadow .28s ease,background-color .24s ease,border-color .24s ease,opacity .24s ease}
+button{position:relative;overflow:hidden;transform:translateZ(0)}
+button:active{transform:scale(.965)!important;box-shadow:0 3px 9px rgba(8,75,55,.14)!important}
+button:focus-visible,.quick-nav a:focus-visible,.file-label:focus-within{outline:3px solid rgba(35,174,126,.35);outline-offset:3px}
+.quick-nav a:active{transform:scale(.96)!important}
+.panel:target{animation:panel-arrive .55s cubic-bezier(.2,.75,.25,1) both;border-color:rgba(42,176,127,.4);box-shadow:0 18px 42px rgba(19,116,82,.12),inset 0 1px 0 #fff}
+@keyframes panel-arrive{0%{opacity:.65;transform:translateY(13px)}65%{opacity:1;transform:translateY(-2px)}100%{opacity:1;transform:translateY(0)}}
+.message:not(:empty){animation:message-arrive .32s ease-out both}
+@keyframes message-arrive{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.summary:active,.report-stat:active,.goal-card:active,.reminder-card:active{transform:scale(.985)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}button,.quick-nav a,.file-label,.summary,.panel,.report-stat,.goal-card,.reminder-card{transition:none!important}.panel:target,.message:not(:empty){animation:none!important}}
