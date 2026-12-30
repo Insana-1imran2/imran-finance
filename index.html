@@ -7,7 +7,7 @@
   <meta name="description" content="ইমরানের ব্যক্তিগত আয়, ব্যয়, ধার-পাওনা ও সঞ্চয়ের হিসাব">
   <title>ইমরানের হিসাব ২০২৭</title>
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="stylesheet" href="style.css?v=all-tools-20261230">
+  <link rel="stylesheet" href="style.css?v=receipt-studio-20261230">
 </head>
 <body>
 <main class="shell">
@@ -20,7 +20,7 @@
   </header>
 
   <nav class="quick-nav" aria-label="হিসাবের বিভাগ">
-    <a href="#dashboard">ওভারভিউ</a><a href="#add-entry">নতুন হিসাব</a><a href="#loans">ধার-পাওনা</a><a href="#reports">রিপোর্ট</a><a href="#savings">সঞ্চয়</a>
+    <a href="#dashboard">ওভারভিউ</a><a href="#add-entry">নতুন হিসাব</a><a href="#loans">ধার-পাওনা</a><a href="#reports">রিপোর্ট</a><a href="#savings">সঞ্চয়</a><a href="#receipts">রশীদ তৈরি</a>
   </nav>
 
   <section id="dashboard" class="dashboard" data-page="dashboard">
@@ -48,6 +48,24 @@
       <button type="submit">হিসাব সংরক্ষণ <span aria-hidden="true">→</span></button>
     </form>
     <p id="transactionMessage" class="message" aria-live="polite"></p>
+  </section>
+
+
+  <section id="receipts" class="panel receipt-panel" data-page="receipts">
+    <div class="section-heading"><div><span class="section-kicker">PREMIUM RECEIPT STUDIO</span><h2>রশীদ তৈরি</h2><p>প্রয়োজনীয় তথ্য দিয়ে নকশাসহ রশীদ তৈরি করে PNG ছবি হিসেবে সেভ করো।</p></div><span class="heading-icon">▤</span></div>
+    <form id="receiptForm" class="transaction-form">
+      <label>রশীদের কারণ<select id="receiptReason" required><option value="আয় গ্রহণ">আয় গ্রহণ</option><option value="খরচ / টাকা প্রদান">খরচ / টাকা প্রদান</option><option value="ধার প্রদান">ধার প্রদান</option><option value="ধার গ্রহণ">ধার গ্রহণ</option><option value="ধার ফেরত গ্রহণ">ধার ফেরত গ্রহণ</option><option value="ধার পরিশোধ">ধার পরিশোধ</option><option value="সঞ্চয় জমা">সঞ্চয় জমা</option><option value="অ্যাকাউন্টে টাকা স্থানান্তর">অ্যাকাউন্টে টাকা স্থানান্তর</option><option value="অন্যান্য">অন্যান্য</option></select></label>
+      <label>টাকার পরিমাণ (৳)<input id="receiptAmount" type="number" min="0.01" step="0.01" required placeholder="যেমন: ৫০০"></label>
+      <label>প্রদানকারী / টাকা দিয়েছেন<input id="receiptPayer" maxlength="70" placeholder="নাম লিখো"></label>
+      <label>গ্রহণকারী / টাকা পেয়েছেন<input id="receiptReceiver" maxlength="70" placeholder="নাম লিখো"></label>
+      <label>তারিখ<input id="receiptDate" type="date" required></label>
+      <label>লেনদেনের মাধ্যম<input id="receiptMethod" maxlength="50" placeholder="নগদ / ব্যাংক / বিকাশ"></label>
+      <label class="wide">বিস্তারিত / টাকার কারণ<input id="receiptDetails" maxlength="220" placeholder="কী কারণে টাকা দেওয়া বা নেওয়া হয়েছে"></label>
+      <label class="wide">অতিরিক্ত মন্তব্য (ঐচ্ছিক)<textarea id="receiptMemo" maxlength="260" rows="2" placeholder="প্রয়োজনে আরও তথ্য লিখো"></textarea></label>
+      <button type="submit">রশীদ তৈরি করো <span aria-hidden="true">✦</span></button>
+    </form>
+    <p id="receiptMessage" class="message" aria-live="polite"></p>
+    <div id="receiptPreview" class="receipt-preview hidden"><div class="receipt-preview-head"><span>রশীদ প্রস্তুত</span><span>PNG ছবি</span></div><img id="receiptImage" alt="তৈরি করা রশীদের প্রিভিউ"><button id="receiptDownload" type="button">ছবি সেভ করো</button></div>
   </section>
 
   <section id="reports" class="panel" data-page="reports">
@@ -136,7 +154,7 @@
 
   <footer><strong>ইমরানের হিসাব ২০২৭</strong><span>তোমার তথ্য তোমার ডিভাইসেই থাকে · ব্যক্তিগত ব্যবহারের জন্য</span></footer>
 </main>
-<script src="app.js?v=all-tools-20261230"></script>
+<script src="app.js?v=receipt-studio-20261230"></script>
 <script>if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));</script>
 </body>
 </html>
