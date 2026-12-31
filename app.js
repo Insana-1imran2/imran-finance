@@ -246,3 +246,55 @@ const financeOSObserver=setInterval(()=>{if($('advancedMetrics')){clearInterval(
  if(typeof renderFinanceOS==='function')renderFinanceOS();
  window.addEventListener('focus',()=>{updateLiveClock();renderMoneyFlow()});
 })();
+
+
+/* IMRAN FINANCE — polished app experience and accessible navigation */
+(function(){
+ const nav=document.querySelector('.quick-nav');
+ if(!nav)return;
+ const links=[...nav.querySelectorAll('a')];
+ const names={dashboard:'ওভারভিউ',intelligence:'স্মার্ট বিশ্লেষণ','add-entry':'নতুন হিসাব',loans:'ধার-পাওনা',reports:'রিপোর্ট',savings:'সঞ্চয়',receipts:'রশীদ তৈরি'};
+ let announcer=document.getElementById('financePageAnnouncer');
+ if(!announcer){
+  announcer=document.createElement('span');
+  announcer.id='financePageAnnouncer';
+  announcer.setAttribute('aria-live','polite');
+  announcer.setAttribute('aria-atomic','true');
+  Object.assign(announcer.style,{position:'absolute',width:'1px',height:'1px',padding:'0',margin:'-1px',overflow:'hidden',clip:'rect(0,0,0,0)',whiteSpace:'nowrap',border:'0'});
+  document.body.append(announcer);
+ }
+ function syncActive(){
+  const page=(location.hash||'#dashboard').slice(1);
+  const active=links.find(a=>a.getAttribute('href')==='#'+page);
+  links.forEach(a=>a.classList.toggle('active',a===active));
+  if(active&&window.matchMedia('(max-width:700px)').matches){
+   const left=active.offsetLeft-(nav.clientWidth-active.clientWidth)/2;
+   nav.scrollTo({left:Math.max(0,left),behavior:'smooth'});
+  }
+  const heading=document.querySelector('[data-page="'+page+'"] h2');
+  announcer.textContent=(names[page]||'ওভারভিউ')+(heading?' · '+heading.textContent:'');
+ }
+ window.addEventListener('hashchange',syncActive);
+ links.forEach(a=>a.addEventListener('click',()=>{window.setTimeout(syncActive,60)}));
+ syncActive();
+ document.addEventListener('keydown',event=>{
+  if(event.altKey&&!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&/^[1-7]$/.test(event.key)){
+   const link=links[Number(event.key)-1];
+   if(link){event.preventDefault();link.click()}
+  }
+  if(event.key==='/'&&!event.altKey&&!event.ctrlKey&&!event.metaKey){
+   const el=event.target;
+   if(el&&(/INPUT|TEXTAREA|SELECT/.test(el.tagName)||el.isContentEditable))return;
+   const page=(location.hash||'#dashboard').slice(1);
+   const section=document.querySelector('[data-page="'+page+'"]');
+   const field=section&&section.querySelector('input:not([type=file]),select,textarea');
+   if(field){event.preventDefault();field.focus({preventScroll:true});field.scrollIntoView({behavior:'smooth',block:'center'})}
+  }
+ });
+ document.querySelectorAll('button').forEach(button=>{
+  button.addEventListener('pointerdown',()=>button.classList.add('is-pressed'),{passive:true});
+  ['pointerup','pointercancel','pointerleave'].forEach(type=>button.addEventListener(type,()=>button.classList.remove('is-pressed'),{passive:true}));
+ });
+ const clock=document.getElementById('liveClock');
+ if(clock){clock.setAttribute('aria-label','বর্তমান সময়');}
+})();
