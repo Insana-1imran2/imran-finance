@@ -395,3 +395,37 @@ button:active,.quick-nav a:active,.file-label:active{
 }
 
 
+
+/* IMRAN FINANCE 2027 — premium glass experience */
+:root{color-scheme:dark;--ink:#edf5ff;--muted:#9aabc0;--line:rgba(191,216,244,.15);--card:rgba(18,31,49,.72)}
+html{background:#07111e;scroll-behavior:smooth}
+body{color:var(--ink);background:radial-gradient(ellipse at 12% 4%,rgba(25,128,133,.22),transparent 34%),radial-gradient(ellipse at 92% 18%,rgba(74,94,177,.22),transparent 32%),linear-gradient(145deg,#07111e,#0a1728 52%,#0b1422);background-attachment:fixed}
+.shell{width:min(100% - 30px,1120px);padding:22px 0 90px}
+.topbar{border:1px solid rgba(202,226,255,.19);border-radius:26px;background:linear-gradient(125deg,rgba(12,27,45,.9),rgba(22,48,66,.8) 55%,rgba(12,83,73,.7));box-shadow:0 22px 65px #0005,inset 0 1px 0 #ffffff20;backdrop-filter:blur(24px) saturate(160%);-webkit-backdrop-filter:blur(24px) saturate(160%)}
+.brand-mark{border-radius:18px;background:linear-gradient(145deg,#ffffff2e,#ffffff0b);box-shadow:inset 0 1px 0 #ffffff35,0 8px 25px #0005}
+.live-clock{padding:9px 12px;border:1px solid #cde4ff2b;border-radius:13px;background:#ffffff0c;color:#dff8ef;font-variant-numeric:tabular-nums}
+.quick-nav{position:sticky!important;top:12px!important;bottom:auto!important;left:auto!important;transform:none!important;z-index:30;width:max-content!important;max-width:100%!important;margin:15px auto 22px!important;padding:8px!important;gap:6px!important;overflow-x:auto!important;border:1px solid #d8e9ff2e!important;border-radius:19px!important;background:rgba(13,27,44,.8)!important;box-shadow:0 14px 38px #0005,inset 0 1px 0 #ffffff19!important;backdrop-filter:blur(26px) saturate(170%)!important;-webkit-backdrop-filter:blur(26px) saturate(170%)!important}
+.quick-nav a{min-height:42px;padding:10px 16px!important;border:1px solid transparent!important;border-radius:13px!important;background:transparent!important;color:#aebed0!important;transition:background .24s,border-color .24s,color .24s!important}
+.quick-nav a:hover{background:#ffffff12!important;color:#fff!important;border-color:#ffffff19!important}
+.quick-nav a.active{background:linear-gradient(135deg,#36bd912e,#3e7eb733)!important;border-color:#78e7c14a!important;color:#caffea!important;box-shadow:inset 0 1px 0 #ffffff20,0 5px 16px #0003}
+.welcome-row h2,.section-heading h2,.showcase-head h2{color:#f2f7ff}.eyebrow.dark{color:#7be2bc}.welcome-date,.section-heading p,.showcase-head p{color:#9baec3}
+.year-chip,.count-chip{background:#35ae851f;border-color:#6ddfb333;color:#9bf0cb}
+.balance-card{border:1px solid #80efca47;background:linear-gradient(120deg,#084a44ed,#08775bd9 55%,#149b75c9);box-shadow:0 24px 55px #0005,inset 0 1px 0 #ffffff2e;backdrop-filter:blur(20px)}
+.summary,.panel,.showcase-panel,.analytics-overview,.tool-card,.report-stat,.goal-card,.showcase-mini,.advanced-metric{color:var(--ink)!important;border:1px solid var(--line)!important;background:linear-gradient(145deg,rgba(24,40,61,.82),rgba(13,27,44,.76))!important;box-shadow:0 16px 40px #0004,inset 0 1px 0 #ffffff12!important;backdrop-filter:blur(18px) saturate(145%);-webkit-backdrop-filter:blur(18px) saturate(145%)}
+.summary strong,.section-heading h2,.subheading,.analytics-title h3,.showcase-head h2,.flow-heading h3{color:#edf5ff}.summary-label,.summary small,.muted,.showcase-mini span,.flow-heading p,.analytics-title p{color:#9aabc0}
+.summary-label .mini-icon{background:#4cce9f24;color:#8beac2}.expense-card .mini-icon{background:#ff778723;color:#ff9ba5}
+.offline-note{background:#37aa801a;border-color:#71e0b32e;color:#a8ddc8}.section-kicker{color:#78e1b9}.heading-icon{background:#41c1921a;border-color:#71e0b32e;color:#8beac2}
+input,select,textarea{color:#f0f6ff!important;background:rgba(5,15,27,.62)!important;border-color:#c0d8f42e!important;border-radius:13px!important;min-height:47px;box-shadow:inset 0 1px 2px #0003}
+input::placeholder,textarea::placeholder{color:#788ba2}input:focus,select:focus,textarea:focus{border-color:#6fe2b8ad!important;box-shadow:0 0 0 4px #48cc9d1f!important;background:rgba(8,24,39,.92)!important}label{color:#b7c7d9}
+button,.file-label{border-radius:13px!important;background:linear-gradient(135deg,#159d76,#08795f)!important;color:#f2fff9!important;box-shadow:0 7px 18px #04715133,inset 0 1px 0 #ffffff29;transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s,filter .22s!important}
+button:hover,.file-label:hover{filter:brightness(1.1);box-shadow:0 10px 24px #058e6740,inset 0 1px 0 #ffffff33}button:active{transform:scale(.975)!important}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #80eac1;outline-offset:3px}
+.outline-btn{background:#4cbb911a!important;border-color:#78deb83b!important;color:#a8f1d1!important;box-shadow:none}
+.table-wrap{border:1px solid #c0d8f421;border-radius:15px;background:#040e1940}table{color:#dce8f7}th{color:#93a8bf!important;border-color:#c0d8f41f!important}td{color:#d7e3f2!important;border-color:#c0d8f417!important}tr:hover td{background:#ffffff09}.message{color:#91e7c0}
+.showcase-orbit{background:#63dfb31a;color:#8decc4;border-color:#63dfb333}.command-grid button{background:linear-gradient(145deg,#243d53cc,#102336c7)!important;border:1px solid #c2dcf526!important;box-shadow:inset 0 1px 0 #ffffff14,0 9px 25px #0003!important}.command-grid button span{color:#8ceac3}.command-grid button b{color:#eef6ff}.command-grid button small{color:#9caec1}
+.flow-track{background:#ffffff17}.flow-fill.income{background:linear-gradient(90deg,#28a982,#83e7bd)}.flow-fill.expense{background:linear-gradient(90deg,#bd687a,#ff9aa4)}
+footer{color:#9aabc0}footer strong{color:#dce9f8}
+[data-page]:not([hidden]){animation:finance-page-in .38s cubic-bezier(.2,.8,.2,1) both}@keyframes finance-page-in{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@media(min-width:701px){.quick-nav{position:sticky!important;top:12px!important;bottom:auto!important;left:auto!important;transform:none!important}.shell{padding-bottom:55px}}
+@media(max-width:700px){.shell{width:calc(100% - 22px);padding-top:12px;padding-bottom:calc(105px + env(safe-area-inset-bottom))!important}.topbar{align-items:flex-start;flex-direction:column;padding:17px;border-radius:21px;gap:13px}.top-actions{width:100%;justify-content:space-between;flex-wrap:wrap}.quick-nav{position:fixed!important;top:auto!important;bottom:calc(10px + env(safe-area-inset-bottom))!important;left:50%!important;transform:translateX(-50%)!important;width:calc(100% - 18px)!important;max-width:540px!important;margin:0!important;padding:7px!important;gap:5px!important;border-radius:18px!important}.quick-nav a{min-width:69px!important;min-height:46px!important;padding:9px 11px!important;font-size:11px!important}.panel{padding:18px 15px;border-radius:18px}.balance-card{padding:21px 19px 17px}.summary{padding:14px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
