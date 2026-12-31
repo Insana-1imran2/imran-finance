@@ -429,3 +429,104 @@ footer{color:#9aabc0}footer strong{color:#dce9f8}
 @media(min-width:701px){.quick-nav{position:sticky!important;top:12px!important;bottom:auto!important;left:auto!important;transform:none!important}.shell{padding-bottom:55px}}
 @media(max-width:700px){.shell{width:calc(100% - 22px);padding-top:12px;padding-bottom:calc(105px + env(safe-area-inset-bottom))!important}.topbar{align-items:flex-start;flex-direction:column;padding:17px;border-radius:21px;gap:13px}.top-actions{width:100%;justify-content:space-between;flex-wrap:wrap}.quick-nav{position:fixed!important;top:auto!important;bottom:calc(10px + env(safe-area-inset-bottom))!important;left:50%!important;transform:translateX(-50%)!important;width:calc(100% - 18px)!important;max-width:540px!important;margin:0!important;padding:7px!important;gap:5px!important;border-radius:18px!important}.quick-nav a{min-width:69px!important;min-height:46px!important;padding:9px 11px!important;font-size:11px!important}.panel{padding:18px 15px;border-radius:18px}.balance-card{padding:21px 19px 17px}.summary{padding:14px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+
+/* CLARITY UPDATE — calm, readable, low-glow interface */
+:root{
+  color-scheme:light!important;
+  --ink:#1f2937!important;--muted:#667085!important;--line:#dfe4ea!important;--card:#ffffff!important;
+}
+html,body{
+  color:#1f2937!important;
+  background:#f4f6f8!important;
+  background-image:none!important;
+  background-attachment:scroll!important;
+}
+.shell{max-width:1080px!important}
+.topbar{
+  background:#173b32!important;color:#fff!important;
+  border:1px solid #173b32!important;border-radius:16px!important;
+  box-shadow:0 2px 8px rgba(16,24,40,.08)!important;
+  backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+}
+.topbar:before{display:none!important}
+.brand-mark{background:#245447!important;box-shadow:none!important;backdrop-filter:none!important}
+.offline-pill,.live-clock{background:#214b40!important;border:1px solid #42685e!important;box-shadow:none!important}
+.quick-nav{
+  background:#fff!important;border:1px solid #d9e0e6!important;
+  border-radius:12px!important;box-shadow:0 2px 7px rgba(16,24,40,.06)!important;
+  backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+}
+.quick-nav a{
+  background:#f7f8fa!important;color:#344054!important;border:1px solid #e3e7ec!important;
+  border-radius:9px!important;box-shadow:none!important;backdrop-filter:none!important;
+}
+.quick-nav a:hover{background:#edf4f1!important;color:#17624d!important;transform:none!important;box-shadow:none!important}
+.quick-nav a.active{background:#17624d!important;color:#fff!important;border-color:#17624d!important;box-shadow:none!important}
+.balance-card{
+  background:#17624d!important;color:#fff!important;border:1px solid #17624d!important;
+  border-radius:16px!important;box-shadow:0 3px 10px rgba(23,98,77,.12)!important;
+  backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+}
+.balance-card:before,.balance-card:after{display:none!important}
+.summary,.panel,.showcase-panel,.analytics-overview,.tool-card,.report-stat,.goal-card,.showcase-mini,.advanced-metric,.advanced-card{
+  color:#1f2937!important;background:#fff!important;border:1px solid #e1e5ea!important;
+  border-radius:14px!important;box-shadow:0 2px 8px rgba(16,24,40,.045)!important;
+  backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+}
+.summary:hover{transform:none!important;box-shadow:0 2px 8px rgba(16,24,40,.045)!important}
+.welcome-row h2,.section-heading h2,.showcase-head h2,.summary strong,.subheading,
+.analytics-title h3,.flow-heading h3{color:#202b38!important}
+.welcome-date,.section-heading p,.showcase-head p,.summary-label,.summary small,.muted,
+.showcase-mini span,.flow-heading p,.analytics-title p{color:#667085!important}
+.section-kicker,.eyebrow.dark{color:#24765c!important}
+.heading-icon,.mini-icon,.showcase-orbit,.command-grid button>span{
+  background:#edf5f1!important;color:#17624d!important;border:1px solid #d8e8df!important;box-shadow:none!important;
+}
+.command-grid button{
+  background:#f8faf9!important;color:#263b33!important;border:1px solid #e0e7e3!important;
+  border-radius:12px!important;box-shadow:none!important;
+}
+.command-grid button b{color:#263b33!important}
+.command-grid button small{color:#66756e!important}
+.command-grid button:hover{transform:none!important;box-shadow:none!important;background:#f0f6f2!important}
+.money-flow{background:#fafbfc!important;border:1px solid #e3e7eb!important;box-shadow:none!important}
+.flow-track{background:#e9edf0!important;box-shadow:none!important}
+.flow-fill.income{background:#29966f!important;box-shadow:none!important}
+.flow-fill.expense{background:#d66b6b!important;box-shadow:none!important}
+input,select,textarea{
+  color:#202b38!important;background:#fff!important;border:1px solid #cfd6de!important;
+  border-radius:9px!important;box-shadow:none!important;
+}
+input:focus,select:focus,textarea:focus{
+  border-color:#39866d!important;box-shadow:0 0 0 2px rgba(57,134,109,.13)!important;background:#fff!important;
+}
+label{color:#344054!important}
+button,.file-label{
+  background:#176b51!important;color:#fff!important;border:1px solid #176b51!important;
+  border-radius:9px!important;box-shadow:none!important;filter:none!important;
+}
+button:hover,.file-label:hover{background:#11543f!important;box-shadow:none!important;filter:none!important}
+.outline-btn{background:#fff!important;color:#17624d!important;border:1px solid #b9cec4!important;box-shadow:none!important}
+.outline-btn:hover{background:#f1f6f3!important}
+.report-stat,.goal-card,.reminder-card,.debt-summary article,.advanced-line,.tool-line{
+  background:#f8faf9!important;border:1px solid #e2e8e4!important;box-shadow:none!important;color:#344054!important;
+}
+.table-wrap{background:#fff!important;border:1px solid #e1e5e9!important;box-shadow:none!important}
+th{background:#f3f5f7!important;color:#475467!important}
+td{color:#344054!important}
+tbody tr:hover{background:#f8faf9!important}
+.offline-note{background:#f0f6f2!important;border:1px solid #d9e8df!important;color:#3f6655!important;backdrop-filter:none!important}
+.file-label{background:#edf5f1!important;color:#17624d!important}
+footer,footer strong{color:#667085!important}
+.showcase-orbit{animation:none!important}
+.topbar,.quick-nav,.dashboard .balance-card,.dashboard .summary-grid,.showcase-panel,.brand-mark,
+[data-page]:not([hidden]),body[data-page] [data-page],.panel:target{animation:none!important}
+.panel:target{border-color:#dfe4ea!important;box-shadow:0 2px 8px rgba(16,24,40,.045)!important}
+button,.quick-nav a,.file-label,.summary,.panel,.report-stat,.goal-card,.reminder-card{transition:background-color .15s ease,border-color .15s ease!important}
+button:active,.quick-nav a:active{transform:none!important}
+@media(max-width:700px){
+ .quick-nav{background:#fff!important;box-shadow:0 3px 12px rgba(16,24,40,.13)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+ .quick-nav a{background:#f5f7f8!important}
+ .quick-nav a.active{background:#17624d!important}
+}
