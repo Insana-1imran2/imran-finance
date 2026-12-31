@@ -94,18 +94,7 @@ load();
 })();
 
 function fileToData(file){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file)})}
-$('accountForm').addEventListener('submit',e=>{e.preventDefault();const name=$('accountName').value.trim();if(!name)return;extras.accounts.push({id:makeId(),name,opening:Number($('accountOpening').value)||0});$('accountForm').reset();persistExtras();logAction('অ্যাকাউন্ট তৈরি',name)});
-$('budgetForm').addEventListener('submit',e=>{e.preventDefault();extras.budgets.push({id:makeId(),name:$('budgetName').value.trim(),amount:Number($('budgetAmount').value)});$('budgetForm').reset();persistExtras();logAction('বাজেট নির্ধারণ','নতুন বাজেট')});
-$('recurringForm').addEventListener('submit',e=>{e.preventDefault();extras.recurring.push({id:makeId(),type:$('recurringType').value,name:$('recurringName').value.trim(),amount:Number($('recurringAmount').value),frequency:$('recurringFrequency').value});$('recurringForm').reset();persistExtras();logAction('নিয়মিত লেনদেন তৈরি','নতুন নিয়ম')});
-$('transferForm').addEventListener('submit',e=>{e.preventDefault();const from=$('transferFrom').value,to=$('transferTo').value,amount=Number($('transferAmount').value);if(from===to||!from||!to||amount<=0){$('transferMessage').textContent='দুটি আলাদা অ্যাকাউন্ট ও সঠিক টাকা বেছে নাও।';return}if(accountBalance(from)<amount){$('transferMessage').textContent='এই অ্যাকাউন্টে পর্যাপ্ত টাকা নেই।';return}extras.transfers.push({from,to,amount,date:today()});persistExtras();logAction('টাকা স্থানান্তর',money(amount));$('transferMessage').textContent='স্থানান্তর সংরক্ষণ হয়েছে।';$('transferForm').reset()});
-$('draftForm').addEventListener('submit',e=>{e.preventDefault();extras.drafts.unshift({id:makeId(),text:$('draftText').value.trim(),amount:Number($('draftAmount').value)||0});$('draftForm').reset();persistExtras()});
-$('calendarMonth').value=today().slice(0,7);$('calendarMonth').addEventListener('change',renderExtras);
-$('calcBtn').addEventListener('click',()=>{const expr=prompt('হিসাব লিখো (যেমন 120+80 বা 500/2):');if(expr===null)return;if(!/^[0-9+*/().% -]+$/.test(expr)){alert('শুধু সংখ্যা ও + − × ÷ বন্ধনী ব্যবহার করো।');return}try{const result=Function('"use strict";return ('+expr+')')();if(!Number.isFinite(result))throw Error();alert('ফলাফল: '+money(result))}catch{alert('হিসাবটি সঠিক নয়।')}});
-$('voiceBtn').addEventListener('click',()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){$('utilityMessage').textContent='এই ব্রাউজারে ভয়েস টাইপিং সমর্থিত নয়।';return}const rec=new SR();rec.lang='bn-BD';rec.onresult=e=>{$('note').value=e.results[0][0].transcript;location.hash='#add-entry';$('utilityMessage').textContent='কথা থেকে বিবরণ লেখা হয়েছে।'};rec.onerror=()=>{$('utilityMessage').textContent='ভয়েস নেওয়া যায়নি। আবার চেষ্টা করো।'};rec.start();$('utilityMessage').textContent='এখন বলো…'});
-$('privacyBtn').addEventListener('click',()=>{extras.privacy=!extras.privacy;persistExtras()});
-$('themeSelect').addEventListener('change',()=>{extras.theme=$('themeSelect').value;persistExtras()});
-
-
+/* Extra-tools UI and handlers removed. Existing stored data is intentionally preserved. */
 /* Premium receipt image generator — works offline */
 let latestReceiptUrl='';
 function receiptText(ctx,text,x,y,maxWidth,lineHeight,maxLines=3){
