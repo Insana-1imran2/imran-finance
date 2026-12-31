@@ -586,3 +586,95 @@ html{scroll-padding-bottom:100px!important}
  .quick-nav{width:calc(100% - 18px)!important;max-width:540px!important;justify-content:flex-start!important}
  .quick-nav a{flex:0 0 auto!important;min-width:72px!important;padding:9px 12px!important;font-size:12px!important}
 }
+
+
+/* FINAL SIMPLE + READABLE DESIGN */
+html,body{
+  color:#202b38!important;
+  background:#f3f5f7!important;
+  background-image:none!important;
+  background-attachment:scroll!important;
+  text-shadow:none!important;
+}
+*{text-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.topbar{
+  background:#173b32!important;color:#fff!important;
+  border:1px solid #173b32!important;border-radius:14px!important;
+  box-shadow:0 2px 6px rgba(16,24,40,.08)!important;
+}
+.topbar:before,.balance-card:before,.balance-card:after{display:none!important}
+.brand-mark{background:#245447!important;box-shadow:none!important}
+.balance-card{
+  background:#17624d!important;color:#fff!important;
+  border:1px solid #17624d!important;border-radius:14px!important;
+  box-shadow:none!important;
+}
+.summary,.panel,.showcase-panel,.analytics-overview,.tool-card,
+.report-stat,.goal-card,.showcase-mini,.advanced-metric,.advanced-card{
+  color:#202b38!important;background:#fff!important;
+  border:1px solid #dfe4e9!important;border-radius:12px!important;
+  box-shadow:none!important;
+}
+.summary:hover,.panel:hover,.report-stat:hover,.goal-card:hover{transform:none!important;box-shadow:none!important}
+h1,h2,h3,h4,p,small,strong,span,label,th,td,.muted,
+.section-heading h2,.welcome-row h2,.summary strong,.subheading{
+  text-shadow:none!important;
+}
+.welcome-row h2,.section-heading h2,.showcase-head h2,
+.summary strong,.subheading,.analytics-title h3,.flow-heading h3{
+  color:#202b38!important;
+}
+p,.muted,.summary-label,.summary small,.section-heading p,
+.showcase-head p,.showcase-mini span,.analytics-title p{
+  color:#596579!important;
+}
+label{color:#344054!important;font-weight:600!important}
+input,select,textarea{
+  color:#202b38!important;background:#fff!important;
+  border:1px solid #cbd3dc!important;border-radius:8px!important;
+  box-shadow:none!important;
+}
+input::placeholder,textarea::placeholder{color:#7b8794!important;opacity:1!important}
+input:focus,select:focus,textarea:focus{
+  border-color:#28765b!important;box-shadow:0 0 0 2px rgba(40,118,91,.14)!important;
+}
+button,.file-label{
+  background:#176b51!important;color:#fff!important;
+  border:1px solid #176b51!important;border-radius:8px!important;
+  box-shadow:none!important;filter:none!important;
+}
+button:hover,.file-label:hover{background:#10543f!important;box-shadow:none!important}
+.outline-btn{background:#fff!important;color:#17624d!important;border:1px solid #aebfb6!important}
+.quick-nav{
+  background:#fff!important;border:1px solid #d5dce3!important;
+  border-radius:12px!important;box-shadow:0 3px 10px rgba(16,24,40,.12)!important;
+}
+.quick-nav a{
+  background:#f4f6f8!important;color:#263445!important;
+  border:1px solid #dce2e8!important;border-radius:8px!important;
+  box-shadow:none!important;font-weight:600!important;
+}
+.quick-nav a.active{background:#17624d!important;color:#fff!important;border-color:#17624d!important}
+.heading-icon,.mini-icon,.showcase-orbit{
+  background:#edf4f0!important;color:#17624d!important;
+  border:1px solid #d9e7df!important;box-shadow:none!important;
+}
+.report-stat,.goal-card,.reminder-card,.debt-summary article,
+.advanced-line,.tool-line,.money-flow{
+  background:#f7f9f8!important;color:#344054!important;
+  border:1px solid #e0e5e2!important;box-shadow:none!important;
+}
+.table-wrap{background:#fff!important;border:1px solid #dfe4e9!important;box-shadow:none!important}
+th{background:#f0f3f5!important;color:#344054!important}
+td{color:#263445!important}
+tbody tr:hover{background:#f7f9f8!important}
+.offline-note{background:#eff5f1!important;color:#3e6252!important;border:1px solid #d9e6de!important}
+footer,footer strong{color:#596579!important}
+.topbar,.quick-nav,.balance-card,.summary-grid,.showcase-panel,.brand-mark,
+[data-page]:not([hidden]),body[data-page] [data-page],.panel:target{
+  animation:none!important;
+}
+button,.quick-nav a,.file-label,.summary,.panel,.report-stat,.goal-card,.reminder-card{
+  transition:background-color .12s ease,border-color .12s ease!important;
+}
+button:active,.quick-nav a:active{transform:none!important}
