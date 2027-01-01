@@ -36,12 +36,12 @@
       <article class="summary expense-card"><div class="summary-label"><span class="mini-icon">↘</span><span>মোট ব্যয়</span></div><strong id="expenseTotal">৳০.০০</strong><small>সর্বমোট খরচ</small></article>
     </div>
     <section class="account-balance-panel" aria-labelledby="accountBalanceTitle">
-      <div class="account-balance-head"><div><span class="section-kicker">MONEY LOCATION</span><h3 id="accountBalanceTitle">টাকার অবস্থান</h3><p>প্রতিটি জায়গায় বর্তমানে কত টাকা আছে</p></div><strong id="accountGrandTotal">৳০.০০</strong></div>
+      <div class="account-balance-head"><div><span class="section-kicker">MONEY LOCATION</span><h3 id="accountBalanceTitle">টাকার অবস্থান</h3><p>প্রতিটি জায়গায় কত টাকা আছে · যোগ করা টাকা আয় ও হিস্ট্রিতে যুক্ত হবে</p></div><strong id="accountGrandTotal">৳০.০০</strong></div>
       <div id="accountBalanceCards" class="account-balance-grid"></div>
       <form id="accountBalanceForm" class="account-balance-form">
-        <label>অ্যাকাউন্ট<select id="balanceAccount" required></select></label>
-        <label>বর্তমান ব্যালেন্স (৳)<input id="balanceAmount" type="number" min="0" step="0.01" inputmode="decimal" required placeholder="বর্তমান মোট টাকা"></label>
-        <button type="submit">ব্যালেন্স আপডেট</button>
+        <label>টাকা রাখার জায়গা<select id="balanceAccount" required></select></label>
+        <label>যত টাকা যোগ করবে (৳)<input id="balanceAmount" type="number" min="0.01" step="0.01" inputmode="decimal" required placeholder="টাকার পরিমাণ"></label>
+        <button type="submit">＋ টাকা যোগ করো</button>
       </form>
       <p id="accountBalanceMessage" class="message" aria-live="polite"></p>
     </section>
