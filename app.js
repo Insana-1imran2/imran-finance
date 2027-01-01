@@ -26,17 +26,20 @@ function renderAccountBalances(){
 }
 $('accountBalanceForm')?.addEventListener('submit',e=>{
  e.preventDefault();
- const id=$('balanceAccount').value,target=Number($('balanceAmount').value);
+ const id=$('balanceAccount').value,amount=Number($('balanceAmount').value);
  const account=extras.accounts.find(a=>a.id===id);
- if(!account||!Number.isFinite(target)||target<0){$('accountBalanceMessage').textContent='সঠিক ব্যালেন্স লিখো।';return}
- let movement=0;
- for(const r of records)if((r.account||'cash')===id)movement+=(r.type==='income'?1:-1)*Number(r.amount||0);
- for(const t of extras.transfers||[]){if(t.from===id)movement-=Number(t.amount||0);if(t.to===id)movement+=Number(t.amount||0)}
- account.opening=target-movement;
- persistExtras();
- $('balanceAmount').value='';
- $('accountBalanceMessage').textContent=account.name+'-এর বর্তমান ব্যালেন্স আপডেট হয়েছে।';
- render();
+ if(!account||!Number.isFinite(amount)||amount<=0){$('accountBalanceMessage').textContent='সঠিক টাকার পরিমাণ লিখো।';return}
+ const entry={id:makeId(),type:'income',amount,date:today(),note:'টাকার অবস্থান যোগ · '+account.name,account:id,receipt:'',source:'money-location'};
+ try{
+  records.unshift(entry);
+  save();
+  logAction('টাকার অবস্থানে টাকা যোগ',account.name+' · '+money(amount));
+  $('balanceAmount').value='';
+  $('accountBalanceMessage').textContent=account.name+'-এ '+money(amount)+' যোগ হয়েছে। মোট আয়, হিস্ট্রি ও ব্যালেন্স আপডেট হয়েছে।';
+ }catch(error){
+  records=records.filter(r=>r.id!==entry.id);
+  $('accountBalanceMessage').textContent='সংরক্ষণ করা যায়নি। আবার চেষ্টা করো।';
+ }
 });
 function renderExtras(){
  renderAccountBalances();
