@@ -678,3 +678,19 @@ button,.quick-nav a,.file-label,.summary,.panel,.report-stat,.goal-card,.reminde
   transition:background-color .12s ease,border-color .12s ease!important;
 }
 button:active,.quick-nav a:active{transform:none!important}
+
+
+/* ACCOUNT BALANCES — compact, clear dashboard section */
+.account-balance-panel{margin:18px 0 0;padding:18px;border:1px solid #dfe4e9;border-radius:14px;background:#fff;color:#202b38}
+.account-balance-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.account-balance-head h3{margin:4px 0;color:#202b38;font-size:19px}
+.account-balance-head p{margin:4px 0 0;color:#596579;font-size:13px}
+.account-balance-head>strong{color:#17624d;font-size:19px;white-space:nowrap}
+.account-balance-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.account-balance-card{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:13px;border:1px solid #e0e5e2;border-radius:10px;background:#f7f9f8;min-width:0}
+.account-balance-card strong{font-size:14px;color:#344054}.account-balance-card b{font-size:14px;color:#17624d;text-align:right;overflow-wrap:anywhere}
+.account-balance-form{display:grid;grid-template-columns:1fr 1fr auto;align-items:end;gap:10px;margin-top:15px}
+.account-balance-form label{display:grid;gap:6px;font-size:13px;font-weight:600;color:#344054}
+.account-balance-form input,.account-balance-form select{width:100%;min-width:0;min-height:42px;padding:9px;border:1px solid #cbd3dc;border-radius:8px;background:#fff;color:#202b38}
+.account-balance-form button{min-height:42px;padding:9px 14px;white-space:nowrap}
+@media(max-width:560px){.account-balance-form{grid-template-columns:1fr 1fr}.account-balance-form button{grid-column:1/-1;width:100%}.account-balance-panel{padding:15px}.account-balance-head{align-items:flex-start}.account-balance-head>strong{font-size:16px}}
