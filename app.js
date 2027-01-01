@@ -139,31 +139,41 @@ function receiptText(ctx,text,x,y,maxWidth,lineHeight,maxLines=3){
 }
 function buildReceiptImage(data){
  const canvas=document.createElement('canvas');canvas.width=1200;canvas.height=1600;
- const c=canvas.getContext('2d');c.fillStyle='#edf3f2';c.fillRect(0,0,1200,1600);
- const bg=c.createLinearGradient(0,0,1200,1600);bg.addColorStop(0,'#e5f4ef');bg.addColorStop(.52,'#f6f8fb');bg.addColorStop(1,'#e4edf4');c.fillStyle=bg;c.fillRect(0,0,1200,1600);
- c.save();c.shadowColor='rgba(15,45,55,.18)';c.shadowBlur=55;c.shadowOffsetY=25;c.fillStyle='#fff';c.beginPath();c.roundRect(70,70,1060,1460,38);c.fill();c.restore();
- c.save();c.beginPath();c.roundRect(70,70,1060,1460,38);c.clip();
- const head=c.createLinearGradient(70,70,1130,470);head.addColorStop(0,'#071d31');head.addColorStop(.58,'#075c50');head.addColorStop(1,'#0aa879');c.fillStyle=head;c.fillRect(70,70,1060,390);
- c.fillStyle='rgba(255,255,255,.08)';c.beginPath();c.arc(1030,150,210,0,Math.PI*2);c.fill();c.strokeStyle='rgba(255,255,255,.2)';c.lineWidth=2;c.beginPath();c.arc(1030,150,160,0,Math.PI*2);c.stroke();
- c.textAlign='left';c.fillStyle='#c6f8e4';c.font='600 25px sans-serif';c.fillText('PERSONAL FINANCE RECORD',125,145);
- c.fillStyle='#fff';c.font='700 58px sans-serif';c.fillText('ইমরানের হিসাব ২০২৭',125,230);
- c.fillStyle='#d9fff0';c.font='400 28px sans-serif';c.fillText('ব্যক্তিগত লেনদেনের রশীদ',125,290);
- c.fillStyle='rgba(255,255,255,.17)';c.strokeStyle='rgba(255,255,255,.38)';c.lineWidth=2;c.beginPath();c.roundRect(125,335,360,68,18);c.fill();c.stroke();
- c.fillStyle='#fff';c.font='700 26px sans-serif';c.fillText('রশীদ নং  '+data.number,150,380);
+ const c=canvas.getContext('2d');
+ const method=(data.method||'').toLowerCase();
+ const isBkash=method.includes('বিকাশ'),isNagad=method.includes('নগদ'),isBond=method.includes('প্রাইজ');
+ const isDebt=/ধার|পাওনা|পরিশোধ|ফেরত/.test(data.reason);
+ const theme=isBkash?{main:'#d4145a',dark:'#850b3c',soft:'#fff0f5',pale:'#ffe0eb',name:'বিকাশ'}:isNagad?{main:'#f07822',dark:'#a94408',soft:'#fff5eb',pale:'#ffe5ce',name:'নগদ'}:isBond?{main:'#87621d',dark:'#49340d',soft:'#fbf5e8',pale:'#efe0b8',name:'প্রাইজ বন্ড'}:isDebt?{main:'#315a9b',dark:'#172e55',soft:'#eff4fc',pale:'#dce7f8',name:'ধার-পাওনা'}:{main:'#087b62',dark:'#064638',soft:'#eff8f4',pale:'#d9eee6',name:'ইমরানের হিসাব'};
+ c.fillStyle='#eaf0f4';c.fillRect(0,0,1200,1600);
+ c.save();c.shadowColor='rgba(18,35,52,.14)';c.shadowBlur=35;c.shadowOffsetY=15;c.fillStyle='#fff';c.beginPath();c.roundRect(60,55,1080,1490,30);c.fill();c.restore();
+ c.save();c.beginPath();c.roundRect(60,55,1080,1490,30);c.clip();
+ const g=c.createLinearGradient(60,55,1140,470);g.addColorStop(0,theme.dark);g.addColorStop(1,theme.main);c.fillStyle=g;c.fillRect(60,55,1080,420);
+ c.globalAlpha=.09;c.fillStyle='#fff';for(let k=0;k<7;k++){c.beginPath();c.arc(1000,90+k*65,180+k*18,0,Math.PI*2);c.fill()}c.globalAlpha=1;
+ c.fillStyle='#fff';c.font='700 27px sans-serif';c.fillText(theme.name,115,135);
+ c.fillStyle='rgba(255,255,255,.78)';c.font='600 19px sans-serif';c.fillText('OFFICIAL PERSONAL TRANSACTION RECEIPT',115,185);
+ c.fillStyle='#fff';c.font='700 56px sans-serif';c.fillText(isDebt?'লেনদেন ও পরিশোধের রশীদ':'লেনদেনের রশীদ',115,285);
+ c.fillStyle='rgba(255,255,255,.85)';c.font='500 25px sans-serif';c.fillText('ইমরানের হিসাব · ২০২৭',115,340);
+ c.fillStyle='rgba(255,255,255,.16)';c.beginPath();c.roundRect(115,380,480,58,15);c.fill();
+ c.fillStyle='#fff';c.font='600 22px sans-serif';c.fillText('রশীদ নং  '+data.number,140,418);
  c.restore();
- c.fillStyle='#78918a';c.font='600 22px sans-serif';c.fillText('লেনদেনের ধরন',125,525);
- c.fillStyle='#183b35';c.font='700 38px sans-serif';c.fillText(data.reason,125,585);
- c.fillStyle='#f0f8f4';c.beginPath();c.roundRect(125,635,950,210,25);c.fill();
- c.fillStyle='#638078';c.font='600 23px sans-serif';c.fillText('মোট টাকার পরিমাণ',165,700);
- c.fillStyle='#087653';c.font='700 68px sans-serif';c.fillText(data.amount,165,790);
- c.strokeStyle='#e5eeea';c.lineWidth=2;c.beginPath();c.moveTo(125,900);c.lineTo(1075,900);c.stroke();
- const fields=[['প্রদানকারী',data.payer],['গ্রহণকারী',data.receiver],['তারিখ',data.date],['লেনদেনের মাধ্যম',data.method],['বিস্তারিত',data.details],['অতিরিক্ত মন্তব্য',data.memo]];
- let y=970;
- for(const [label,value] of fields){c.fillStyle='#80918d';c.font='600 22px sans-serif';c.fillText(label,135,y);c.fillStyle='#203a35';c.font='600 27px sans-serif';const lines=receiptText(c,value||'উল্লেখ নেই',430,y,610,36,2);y+=Math.max(76,lines*36+35);if(y>1320)break}
- c.strokeStyle='#dce8e3';c.setLineDash([8,9]);c.beginPath();c.moveTo(125,1370);c.lineTo(1075,1370);c.stroke();c.setLineDash([]);
- c.fillStyle='#78918a';c.font='500 20px sans-serif';c.fillText('এই রশীদ ব্যক্তিগত হিসাব সংরক্ষণের জন্য তৈরি।',125,1425);
- c.fillStyle='#087653';c.font='700 23px sans-serif';c.fillText('ইমরানের হিসাব ২০২৭',125,1480);
- c.textAlign='right';c.fillStyle='#8a9b96';c.font='500 18px sans-serif';c.fillText('ডিভাইসে তৈরি · অফলাইন সমর্থিত',1075,1480);
+ c.fillStyle='#738096';c.font='600 22px sans-serif';c.fillText('লেনদেনের ধরন',120,550);
+ c.fillStyle='#172b45';c.font='700 39px sans-serif';c.fillText(data.reason,120,610);
+ c.fillStyle=theme.soft;c.beginPath();c.roundRect(120,665,960,220,24);c.fill();
+ c.fillStyle=theme.dark;c.font='600 23px sans-serif';c.fillText('মোট টাকার পরিমাণ',165,735);
+ c.fillStyle=theme.main;c.font='700 76px sans-serif';c.fillText(data.amount,165,830);
+ c.fillStyle=theme.main;c.fillRect(120,930,960,5);
+ const fields=[['প্রদানকারী / টাকা দিয়েছেন',data.payer],['গ্রহণকারী / টাকা পেয়েছেন',data.receiver],['তারিখ',data.date],['মাধ্যম / অ্যাকাউন্ট',data.method],['বিস্তারিত',data.details],['অতিরিক্ত মন্তব্য',data.memo]];
+ let y=1000;
+ for(const [label,value] of fields){
+  if(!value)continue;
+  c.fillStyle='#7b8797';c.font='600 19px sans-serif';c.fillText(label,130,y);
+  c.fillStyle='#1e2b3d';c.font='600 25px sans-serif';const lines=receiptText(c,value,455,y,610,34,2);y+=Math.max(72,lines*34+28);
+  if(y>1340)break;
+ }
+ c.fillStyle=theme.soft;c.beginPath();c.roundRect(120,1380,960,90,16);c.fill();
+ c.fillStyle=theme.dark;c.font='600 20px sans-serif';c.fillText('এই রশীদ ব্যক্তিগত হিসাব সংরক্ষণের প্রমাণ হিসেবে তৈরি।',150,1435);
+ c.fillStyle='#536174';c.font='600 18px sans-serif';c.fillText('ইমরানের হিসাব ২০২৭',120,1510);
+ c.textAlign='right';c.font='500 17px sans-serif';c.fillStyle='#8490a0';c.fillText('ডিজিটাল রশীদ · PNG',1080,1510);
  return canvas.toDataURL('image/png');
 }
 $('receiptForm').addEventListener('submit',e=>{
@@ -171,12 +181,11 @@ $('receiptForm').addEventListener('submit',e=>{
  const amount=Number($('receiptAmount').value);
  if(!Number.isFinite(amount)||amount<=0){$('receiptMessage').textContent='সঠিক টাকার পরিমাণ লিখো।';return}
  const data={number:'IMR-'+today().replace(/-/g,'')+'-'+Math.random().toString(36).slice(2,6).toUpperCase(),reason:$('receiptReason').value,amount:money(amount),payer:$('receiptPayer').value.trim(),receiver:$('receiptReceiver').value.trim(),date:$('receiptDate').value,method:$('receiptMethod').value.trim(),details:$('receiptDetails').value.trim(),memo:$('receiptMemo').value.trim()};
- try{latestReceiptUrl=buildReceiptImage(data);$('receiptImage').src=latestReceiptUrl;$('receiptPreview').classList.remove('hidden');$('receiptMessage').textContent='রশীদ তৈরি হয়েছে। নিচের বাটনে চাপ দিয়ে PNG ছবি সেভ করো।';$('receiptPreview').scrollIntoView({behavior:'smooth',block:'nearest'});}catch(err){$('receiptMessage').textContent='রশীদ তৈরি করা যায়নি। আবার চেষ্টা করো।'}
+ try{latestReceiptUrl=buildReceiptImage(data);$('receiptImage').src=latestReceiptUrl;$('receiptPreview').classList.remove('hidden');$('receiptMessage').textContent='প্রফেশনাল রশীদ তৈরি হয়েছে। নিচের বাটনে চাপ দিয়ে PNG ছবি সেভ করো।';$('receiptPreview').scrollIntoView({behavior:'smooth',block:'nearest'});}catch(err){$('receiptMessage').textContent='রশীদ তৈরি করা যায়নি। আবার চেষ্টা করো।'}
 });
 $('receiptDownload').addEventListener('click',()=>{if(!latestReceiptUrl)return;const a=document.createElement('a');a.href=latestReceiptUrl;a.download='Imran-Receipt-'+today()+'.png';document.body.append(a);a.click();a.remove();});
 
 
-/* IMRAN FINANCE OS — local-first intelligence, ledger and simulation */
 function bnDigitsToAscii(value){return String(value).replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d));}
 function classifyNote(note){const s=String(note||'').toLowerCase();const groups=[['খাবার',['খাবার','নাস্তা','দুপুর','রাতের','চা','কফি','বাজার']],['যাতায়াত',['ভাড়া','রিকশা','বাস','ট্রেন','যাতায়াত','পেট্রোল']],['শিক্ষা',['বই','খাতা','কলম','স্কুল','কলেজ','ফি','পরীক্ষা']],['বিল',['বিদ্যুৎ','ইন্টারনেট','মোবাইল','গ্যাস','পানি']],['স্বাস্থ্য',['ওষুধ','ডাক্তার','চিকিৎসা']],['আয়',['বেতন','উপার্জন','আয়','পারিশ্রমিক']]];for(const [name,words] of groups)if(words.some(w=>s.includes(w)))return name;return 'অন্যান্য'}
 function renderFinanceOS(){
