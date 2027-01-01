@@ -61,7 +61,21 @@ const bn=n=>new Intl.NumberFormat('bn-BD').format(n);
 const today=()=>{const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)};
 const makeId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2);
 function read(key){try{const v=JSON.parse(localStorage.getItem(key)||'[]');return Array.isArray(v)?v:[]}catch{return []}}
-function load(){records=read(KEY);loans=read(LOAN_KEY);goals=read(GOAL_KEY);try{const x=JSON.parse(localStorage.getItem(EXTRA_KEY)||'null');if(x&&typeof x==='object')extras={...extras,...x};if(!Array.isArray(extras.accounts))extras.accounts=[];const defaults=[{id:'cash',name:'নগদ',opening:0},{id:'bkash',name:'বিকাশ',opening:0},{id:'prizebond',name:'প্রাইজ বন্ড',opening:0},{id:'other',name:'অন্যান্য',opening:0}];for(const d of defaults)if(!extras.accounts.some(a=>a.id===d.id))extras.accounts.push(d)}catch{}render();renderLoans();renderGoals();renderReminders();renderMonthly();renderExtras()}
+function load(){records=read(KEY);loans=read(LOAN_KEY);goals=read(GOAL_KEY);try{const x=JSON.parse(localStorage.getItem(EXTRA_KEY)||'null');if(x&&typeof x==='object')extras={...extras,...x};if(!Array.isArray(extras.accounts))extras.accounts=[];const defaults=[{id:'cash',name:'নগদ',opening:0},{id:'bkash',name:'বিকাশ',opening:0},{id:'prizebond',name:'প্রাইজ বন্ড',opening:0},{id:'other',name:'অন্যান্য',opening:0}];for(const d of defaults)if(!extras.accounts.some(a=>a.id===d.id))extras.accounts.push(d);
+ if(!extras.moneyLocationOpeningMigrated){
+  let migrated=false;
+  for(const account of extras.accounts){
+   const opening=Number(account.opening)||0;
+   if(opening!==0){
+    records.unshift({id:makeId(),type:opening>0?'income':'expense',amount:Math.abs(opening),date:today(),note:'আগের টাকার অবস্থান · '+account.name,account:account.id,receipt:'',source:'money-location-migration'});
+    account.opening=0;migrated=true;
+   }
+  }
+  extras.moneyLocationOpeningMigrated=true;
+  if(migrated)localStorage.setItem(KEY,JSON.stringify(records));
+  localStorage.setItem(EXTRA_KEY,JSON.stringify(extras));
+ }
+ }catch{}render();renderLoans();renderGoals();renderReminders();renderMonthly();renderExtras()}
 function save(){localStorage.setItem(KEY,JSON.stringify(records));render();renderMonthly();if(typeof renderExtras==='function')renderExtras();if(typeof renderAccountBalances==='function')renderAccountBalances()}
 function saveLoans(){localStorage.setItem(LOAN_KEY,JSON.stringify(loans));renderLoans();renderReminders();renderMonthly()}
 function saveGoals(){localStorage.setItem(GOAL_KEY,JSON.stringify(goals));renderGoals()}
