@@ -20,6 +20,7 @@ function renderAccountBalances(){
   const option=document.createElement('option');option.value=a.id;option.textContent=a.name;select.append(option);
  }
  if(extras.accounts.some(a=>a.id===selected))select.value=selected;
+ const entry=$('entryAccount');if(entry){const oldEntry=entry.value;entry.replaceChildren();for(const a of extras.accounts){const option=document.createElement('option');option.value=a.id;option.textContent=a.name;entry.append(option)}if(extras.accounts.some(a=>a.id===oldEntry))entry.value=oldEntry;}
  const total=extras.accounts.reduce((sum,a)=>sum+accountBalance(a.id),0);
  $('accountGrandTotal').textContent=money(total);
 }
