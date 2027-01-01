@@ -93,7 +93,7 @@
       <label>প্রদানকারী / টাকা দিয়েছেন<input id="receiptPayer" maxlength="70" placeholder="নাম লিখো"></label>
       <label>গ্রহণকারী / টাকা পেয়েছেন<input id="receiptReceiver" maxlength="70" placeholder="নাম লিখো"></label>
       <label>তারিখ<input id="receiptDate" type="date" required></label>
-      <label>লেনদেনের মাধ্যম<input id="receiptMethod" maxlength="50" placeholder="নগদ / ব্যাংক / বিকাশ"></label>
+      <label>রশীদের ব্র্যান্ড / মাধ্যম<select id="receiptMethod"><option value="সাধারণ লেনদেন">সাধারণ লেনদেন</option><option value="বিকাশ">বিকাশ</option><option value="নগদ">নগদ</option><option value="প্রাইজ বন্ড">প্রাইজ বন্ড</option><option value="ব্যাংক">ব্যাংক</option><option value="অন্যান্য">অন্যান্য</option></select></label>
       <label class="wide">বিস্তারিত / টাকার কারণ<input id="receiptDetails" maxlength="220" placeholder="কী কারণে টাকা দেওয়া বা নেওয়া হয়েছে"></label>
       <label class="wide">অতিরিক্ত মন্তব্য (ঐচ্ছিক)<textarea id="receiptMemo" maxlength="260" rows="2" placeholder="প্রয়োজনে আরও তথ্য লিখো"></textarea></label>
       <button type="submit">রশীদ তৈরি করো <span aria-hidden="true">✦</span></button>
